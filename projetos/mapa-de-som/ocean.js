@@ -18,38 +18,29 @@ uniform float imageAspect;
 const float waterline = 0.492;
 varying vec2 uv;
 
-// The same animated waterline divides both photographic layers.
+// Pan through the photograph without bending the horizon or the reef.
 void main() {
-  float x = uv.x;
-  float y = uv.y;
-  float depth = smoothstep(0.0, 0.91, progress);
-  float line = mix(1.02, -0.09, depth);
-  line += motion * (0.021 * sin(x * 11.0 - time * 1.4)
-        + 0.009 * sin(x * 24.0 + time * 1.05));
-  float distanceToWater = y - line;
-  float crop = clamp(aspect / imageAspect * 1.33, 0.46, 1.0);
-  float sourceX = mix(0.61, 0.5, smoothstep(0.46, 1.0, crop)) + (x - 0.5) * crop / (1.0 + depth * 0.15);
-  float surfaceY = clamp(waterline + distanceToWater * (waterline - 0.03), 0.003, waterline);
-  float surfaceWave = motion * smoothstep(0.38, 0.48, surfaceY);
-  vec3 surface = texture2D(cove, vec2(
-    sourceX + surfaceWave * 0.009 * sin(y * 36.0 + x * 14.0 - time * 2.5),
-    surfaceY + surfaceWave * 0.007 * sin(x * 19.0 + y * 35.0 - time * 2.1))).rgb;
+  float depth = smoothstep(0.0, 1.0, progress);
+  float visibleHeight = 0.49;
+  float visibleWidth = clamp(aspect / imageAspect * 0.78, 0.40, 1.0);
+  float centerX = mix(0.62, 0.5, smoothstep(0.40, 0.85, visibleWidth));
+  vec2 sceneUV = vec2(centerX + (uv.x - 0.5) * visibleWidth,
+    mix(0.002, 1.0 - visibleHeight, depth) + uv.y * visibleHeight);
+  vec3 color = texture2D(cove, sceneUV).rgb;
 
-  float reefY = clamp(distanceToWater * 0.9, 0.0, 1.0);
-  vec2 reefUV = vec2(sourceX + motion * 0.004 * sin(y * 19.0 + time * 1.2),
-    mix(waterline + 0.008, 0.985, reefY));
-  vec3 reef = texture2D(cove, reefUV).rgb;
-  float ray = pow(0.5 + 0.5 * sin(x * 47.0 + y * 12.0 + time * 0.45), 7.0);
-  reef += vec3(0.08, 0.16, 0.13) * ray * (1.0 - y) * motion;
-  float shimmer = sin(x * 77.0 + y * 64.0 + time * 1.2)
-    * sin(x * 49.0 - y * 45.0 - time * 0.8);
-  reef += vec3(0.06, 0.12, 0.09) * smoothstep(0.6, 0.95, shimmer)
-    * smoothstep(0.35, 1.0, reefY) * motion;
-  reef *= mix(vec3(1.0), vec3(0.78, 0.94, 0.98), depth * 0.46);
-  float glass = 1.0 - smoothstep(0.0, 0.014, abs(distanceToWater));
-  float glint = 0.52 + 0.48 * sin(x * 45.0 - time * 1.8);
-  vec3 color = mix(surface, reef, smoothstep(-0.006, 0.006, distanceToWater));
-  color += glass * glint * vec3(0.09, 0.23, 0.22);
+  // Confine moving reflections to the foreground strip of open water.
+  float openWater = smoothstep(0.422, 0.443, sceneUV.y)
+    * (1.0 - smoothstep(0.482, waterline, sceneUV.y));
+  float silver = sin(sceneUV.x * 63.0 + sceneUV.y * 378.0 - time * 2.1);
+  float swell = sin(sceneUV.x * 31.0 - sceneUV.y * 177.0 + time * 1.3);
+  float reflection = smoothstep(0.34, 0.85, silver * swell);
+  float highlight = smoothstep(0.19, 0.55, dot(color, vec3(0.2126, 0.7152, 0.0722)));
+  color += vec3(0.06, 0.085, 0.081) * openWater * reflection * highlight * motion;
+
+  float submerged = smoothstep(waterline, waterline + 0.075, sceneUV.y);
+  float ray = 0.5 + 0.5 * sin(sceneUV.x * 43.0 + sceneUV.y * 13.0 + time * 0.7);
+  color += vec3(0.016, 0.038, 0.033) * pow(ray, 3.0) * submerged * motion;
+  color *= mix(vec3(1.0), vec3(0.89, 0.97, 1.0), submerged * depth);
   gl_FragColor = vec4(color, 1.0);
 }
 `;
