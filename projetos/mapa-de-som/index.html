@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06353c">
+  <meta name="description" content="Um mergulho audiovisual da superfície ao recife.">
+  <title>Mapa de Som</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="dive.js"></script>
+</head>
+<body>
+  <main aria-label="Mergulho da superfície ao recife">
+    <div class="view" aria-hidden="true">
+      <div class="still"></div>
+      <canvas id="ocean"></canvas>
+      <canvas id="wildlife"></canvas>
+    </div>
+    <header class="interface">
+      <h1>Mapa de Som</h1>
+      <button id="sound" type="button" aria-label="Som ambiente" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+          <path class="playing" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+        </svg>
+      </button>
+    </header>
+    <p id="hint" class="hint">
+      <span class="desktop-hint">Role para mergulhar</span>
+      <span class="touch-hint">Deslize para mergulhar</span>
+      <svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 2 10 10L22 2"/></svg>
+    </p>
+  </main>
+</body>
+</html>
