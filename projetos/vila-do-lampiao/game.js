@@ -48,7 +48,7 @@ const player = { ...spawn, facing: 'up', stride: 0 };
 const sprites = new Map();
 const camera = { x: 0, y: 0, width, height };
 const usedSprites = new Set(['cenario', 'jogador', 'jogador-costas',
-  ...[...residents, ...backgroundFoliage, ...worldSprites].map(item => item.id)]);
+  ...[...backgroundFoliage, ...worldSprites].map(item => item.id)]);
 const atmosphere = context && createAtmosphere(context);
 
 let ready = false;
@@ -56,14 +56,34 @@ let target;
 let conversation;
 let lastFrame;
 let returnFocus;
+let nextFrame = null;
+let interactionX;
+let interactionY;
+let backdrop;
+let backdropX;
+let backdropY;
+let backdropReady = false;
+
+function scheduleFrame() {
+  if (ready && !document.hidden && nextFrame === null) nextFrame = requestAnimationFrame(render);
+}
 
 function clearMovement() {
   pressed.clear();
   fingers.clear();
+  scheduleFrame();
 }
 
 window.addEventListener('blur', clearMovement);
-document.addEventListener('visibilitychange', clearMovement);
+document.addEventListener('visibilitychange', () => {
+  clearMovement();
+  lastFrame = undefined;
+  if (document.hidden && nextFrame !== null) {
+    cancelAnimationFrame(nextFrame);
+    nextFrame = null;
+  }
+});
+reducedMotion.addEventListener('change', scheduleFrame);
 window.addEventListener('keydown', event => {
   if (!ready || event.ctrlKey || event.altKey || event.metaKey) return;
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
@@ -78,17 +98,23 @@ window.addEventListener('keydown', event => {
   if (conversation || !Object.hasOwn(directions, key)) return;
   event.preventDefault();
   pressed.set(event.code || key, directions[key]);
+  scheduleFrame();
 });
-window.addEventListener('keyup', event => pressed.delete(event.code || event.key.toLowerCase()));
+window.addEventListener('keyup', event => {
+  if (pressed.delete(event.code || event.key.toLowerCase())) scheduleFrame();
+});
 
 for (const button of controls.querySelectorAll('[data-direction]')) {
   button.addEventListener('pointerdown', event => {
     event.preventDefault();
     button.setPointerCapture(event.pointerId);
     fingers.set(event.pointerId, button.dataset.direction);
+    scheduleFrame();
   });
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    button.addEventListener(type, event => fingers.delete(event.pointerId));
+    button.addEventListener(type, event => {
+      if (fingers.delete(event.pointerId)) scheduleFrame();
+    });
   }
 }
 
@@ -139,7 +165,6 @@ function startConversation() {
     ? (offsetX < 0 ? 'left' : 'right')
     : (offsetY < 0 ? 'up' : 'down');
   speaker.textContent = target.name;
-  portrait.src = sprites.get(target.id).image.src;
   showLine();
   dialog.showModal();
   advance.focus();
@@ -170,6 +195,10 @@ function resize() {
   canvas.height = Math.round(displayHeight * scale);
   context.imageSmoothingEnabled = true;
   context.imageSmoothingQuality = 'high';
+  backdropReady = false;
+  backdropX = undefined;
+  backdropY = undefined;
+  scheduleFrame();
 }
 
 function update(delta) {
@@ -193,10 +222,14 @@ function update(delta) {
   } else {
     player.stride = 0;
   }
+  if (interactionX === player.x && interactionY === player.y) return;
+  interactionX = player.x;
+  interactionY = player.y;
   const previous = target;
   target = residentNear(player.x, player.y);
   if (previous !== target) {
     if (target) {
+      portrait.src = sprites.get(target.id).arquivo;
       const name = target.name.split(' · ')[0];
       const action = target.approach ? 'Chamar ' + name : 'Conversar';
       nearbyName.textContent = name;
@@ -232,13 +265,43 @@ function drawPlayer() {
     player.x - ancora[0] * scale, player.y - ancora[1] * scale, 64, frameHeight * scale);
 }
 
+function cacheBackdrop(scaleX, scaleY) {
+  if (backdropX !== camera.x || backdropY !== camera.y) {
+    backdropX = camera.x;
+    backdropY = camera.y;
+    backdropReady = false;
+    return;
+  }
+  if (backdropReady) return;
+  // Cache only a settled viewport. Rebuilding while panning would draw the map twice.
+  backdrop ??= document.createElement('canvas');
+  if (backdrop.width !== canvas.width) backdrop.width = canvas.width;
+  if (backdrop.height !== canvas.height) backdrop.height = canvas.height;
+  const cached = backdrop.getContext('2d', { alpha: false });
+  cached.imageSmoothingEnabled = true;
+  cached.imageSmoothingQuality = 'high';
+  cached.setTransform(scaleX, 0, 0, scaleY, -camera.x * scaleX, -camera.y * scaleY);
+  cached.drawImage(sprites.get('cenario').image, 0, 0, width, height);
+  backdropReady = true;
+}
+
+function drawMap() {
+  if (!backdropReady) {
+    context.drawImage(sprites.get('cenario').image, 0, 0, width, height);
+    return;
+  }
+  context.save();
+  context.resetTransform();
+  context.drawImage(backdrop, 0, 0);
+  context.restore();
+}
+
 function drawForeground() {
-  const { image } = sprites.get('cenario');
   for (const { depth, path, left, right, top } of occluders) {
     if (player.y >= depth || player.y + 7 < top || player.x + 32 < left || player.x - 32 > right) continue;
     context.save();
     context.clip(path);
-    context.drawImage(image, 0, 0, width, height);
+    drawMap();
     context.restore();
   }
 }
@@ -257,16 +320,20 @@ function drawWorldSprite(sprite, time, motion) {
 }
 
 function render(timestamp) {
+  nextFrame = null;
   const time = timestamp / 1000;
   const delta = Math.min(.035, time - (lastFrame ?? time));
   lastFrame = time;
   update(delta);
   camera.x = Math.max(0, Math.min(width - camera.width, player.x - camera.width / 2));
   camera.y = Math.max(0, Math.min(height - camera.height, player.y - camera.height / 2));
-  context.setTransform(canvas.width / camera.width, 0, 0, canvas.height / camera.height, 0, 0);
+  const scaleX = canvas.width / camera.width;
+  const scaleY = canvas.height / camera.height;
+  cacheBackdrop(scaleX, scaleY);
+  context.setTransform(scaleX, 0, 0, scaleY, 0, 0);
   context.translate(-camera.x, -camera.y);
   const motion = !reducedMotion.matches;
-  context.drawImage(sprites.get('cenario').image, 0, 0, width, height);
+  drawMap();
   atmosphere.water(time, motion);
   if (motion) for (const foliage of backgroundFoliage) drawWorldSprite(foliage, time, motion);
   atmosphere.lights(time, motion);
@@ -276,8 +343,10 @@ function render(timestamp) {
   drawForeground();
   atmosphere.fireflies(time, motion);
 
-  nearby.hidden = !target || Boolean(conversation);
-  requestAnimationFrame(render);
+  const hideNearby = !target || Boolean(conversation);
+  if (nearby.hidden !== hideNearby) nearby.hidden = hideNearby;
+  if (motion || (!conversation && (pressed.size || fingers.size))) scheduleFrame();
+  else lastFrame = undefined;
 }
 
 async function load() {
@@ -285,11 +354,13 @@ async function load() {
   const response = await fetch('assets.json');
   if (!response.ok) throw new Error('Falha ao carregar a lista de assets');
   const catalog = await response.json();
-  await Promise.all(catalog.filter(entry => usedSprites.has(entry.id)).map(async entry => {
+  for (const entry of catalog) sprites.set(entry.id, entry);
+  await Promise.all([...usedSprites].map(async id => {
+    const entry = sprites.get(id);
     const image = new Image();
     image.src = entry.arquivo;
     await image.decode();
-    sprites.set(entry.id, { ...entry, image });
+    sprites.set(id, { ...entry, image });
   }));
   resize();
   new ResizeObserver(resize).observe(stage);
@@ -297,7 +368,7 @@ async function load() {
   ready = true;
   status.hidden = true;
   controls.hidden = false;
-  requestAnimationFrame(render);
+  scheduleFrame();
 }
 
 load().catch(error => {
