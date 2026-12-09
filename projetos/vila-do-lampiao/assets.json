@@ -1,0 +1,267 @@
+[
+  {
+    "id": "cafe",
+    "arquivo": "assets/edificios/cafe.png",
+    "largura": 496,
+    "altura": 453,
+    "ancora": [
+      248,
+      452
+    ]
+  },
+  {
+    "id": "estufa",
+    "arquivo": "assets/edificios/estufa.png",
+    "largura": 485,
+    "altura": 371,
+    "ancora": [
+      242,
+      370
+    ]
+  },
+  {
+    "id": "mirante",
+    "arquivo": "assets/edificios/mirante.png",
+    "largura": 350,
+    "altura": 504,
+    "ancora": [
+      175,
+      503
+    ]
+  },
+  {
+    "id": "casa",
+    "arquivo": "assets/edificios/casa.png",
+    "largura": 452,
+    "altura": 371,
+    "ancora": [
+      226,
+      370
+    ]
+  },
+  {
+    "id": "lampiao",
+    "arquivo": "assets/objetos/lampiao.png",
+    "largura": 172,
+    "altura": 272,
+    "ancora": [
+      86,
+      271
+    ]
+  },
+  {
+    "id": "banco",
+    "arquivo": "assets/objetos/banco.png",
+    "largura": 289,
+    "altura": 209,
+    "ancora": [
+      144,
+      208
+    ]
+  },
+  {
+    "id": "floreira",
+    "arquivo": "assets/objetos/floreira.png",
+    "largura": 261,
+    "altura": 204,
+    "ancora": [
+      130,
+      203
+    ]
+  },
+  {
+    "id": "mural",
+    "arquivo": "assets/objetos/mural.png",
+    "largura": 270,
+    "altura": 276,
+    "ancora": [
+      135,
+      275
+    ]
+  },
+  {
+    "id": "portao",
+    "arquivo": "assets/objetos/portao.png",
+    "largura": 297,
+    "altura": 304,
+    "ancora": [
+      148,
+      303
+    ]
+  },
+  {
+    "id": "ponte",
+    "arquivo": "assets/objetos/ponte.png",
+    "largura": 343,
+    "altura": 180,
+    "ancora": [
+      171,
+      179
+    ]
+  },
+  {
+    "id": "arvore",
+    "arquivo": "assets/objetos/arvore.png",
+    "largura": 325,
+    "altura": 310,
+    "ancora": [
+      162,
+      309
+    ]
+  },
+  {
+    "id": "arbusto",
+    "arquivo": "assets/objetos/arbusto.png",
+    "largura": 273,
+    "altura": 212,
+    "ancora": [
+      136,
+      211
+    ]
+  },
+  {
+    "id": "mesa",
+    "arquivo": "assets/objetos/mesa.png",
+    "largura": 331,
+    "altura": 236,
+    "ancora": [
+      165,
+      235
+    ]
+  },
+  {
+    "id": "barista",
+    "arquivo": "assets/personagens/barista.png",
+    "largura": 37,
+    "altura": 68,
+    "ancora": [
+      18,
+      67
+    ]
+  },
+  {
+    "id": "jardineiro",
+    "arquivo": "assets/personagens/jardineiro.png",
+    "largura": 48,
+    "altura": 68,
+    "ancora": [
+      24,
+      67
+    ]
+  },
+  {
+    "id": "feirante",
+    "arquivo": "assets/personagens/feirante.png",
+    "largura": 39,
+    "altura": 68,
+    "ancora": [
+      19,
+      67
+    ]
+  },
+  {
+    "id": "viajante",
+    "arquivo": "assets/personagens/viajante.png",
+    "largura": 38,
+    "altura": 68,
+    "ancora": [
+      19,
+      67
+    ]
+  },
+  {
+    "id": "musico",
+    "arquivo": "assets/personagens/musico.png",
+    "largura": 47,
+    "altura": 68,
+    "ancora": [
+      23,
+      67
+    ]
+  },
+  {
+    "id": "jogador",
+    "arquivo": "assets/personagens/jogador.png",
+    "largura": 384,
+    "altura": 288,
+    "quadro": [
+      96,
+      96
+    ],
+    "ancora": [
+      48,
+      84
+    ],
+    "colunas": [
+      "baixo",
+      "esquerda",
+      "direita",
+      "cima"
+    ],
+    "linhas": [
+      "parado",
+      "passo-1",
+      "passo-2"
+    ]
+  },
+  {
+    "id": "agua-animada",
+    "arquivo": "assets/terreno/agua-animada.png",
+    "largura": 256,
+    "altura": 64,
+    "quadro": [
+      64,
+      64
+    ],
+    "quadros": 4,
+    "fps": 5
+  },
+  {
+    "id": "grama-1",
+    "arquivo": "assets/terreno/grama-1.png",
+    "largura": 64,
+    "altura": 64
+  },
+  {
+    "id": "grama-2",
+    "arquivo": "assets/terreno/grama-2.png",
+    "largura": 64,
+    "altura": 64
+  },
+  {
+    "id": "lajota-1",
+    "arquivo": "assets/terreno/lajota-1.png",
+    "largura": 64,
+    "altura": 64
+  },
+  {
+    "id": "lajota-2",
+    "arquivo": "assets/terreno/lajota-2.png",
+    "largura": 64,
+    "altura": 64
+  },
+  {
+    "id": "margem-leste",
+    "arquivo": "assets/terreno/margem-leste.png",
+    "largura": 64,
+    "altura": 64
+  },
+  {
+    "id": "margem-norte",
+    "arquivo": "assets/terreno/margem-norte.png",
+    "largura": 64,
+    "altura": 64
+  },
+  {
+    "id": "margem-oeste",
+    "arquivo": "assets/terreno/margem-oeste.png",
+    "largura": 64,
+    "altura": 64
+  },
+  {
+    "id": "margem-sul",
+    "arquivo": "assets/terreno/margem-sul.png",
+    "largura": 64,
+    "altura": 64
+  }
+]

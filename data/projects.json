@@ -32,6 +32,17 @@
     "id": "a-casa-da-meia-noite"
   },
   {
+    "image": "img/portifolio/vila-do-lampiao.webp",
+    "link": "projetos/vila-do-lampiao/",
+    "type": "Browser Game",
+    "stack": [
+      "JavaScript",
+      "Canvas API",
+      "CSS"
+    ],
+    "id": "vila-do-lampiao"
+  },
+  {
     "image": "img/portifolio/ecos-da-terra-media.webp",
     "link": "https://ecos-da-terra-media.vercel.app/",
     "type": "3D Web Experience",

@@ -1,0 +1,183 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #fff1ce;
+  background: #11201c;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.stage {
+  position: relative;
+  width: min(100vw, 177.778dvh);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  background: #182e26;
+}
+
+.stage:fullscreen { width: 100%; height: 100%; }
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 49% 48%, transparent 43%, #0a1b1980 100%);
+  pointer-events: none;
+}
+
+.toolbar {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  right: max(14px, env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toolbar h1, .toolbar a, button, .controls p, .status {
+  border: 1px solid #d4a96b73;
+  border-radius: 5px;
+  background: #17231ef2;
+  box-shadow: 0 2px 0 #0c1812;
+}
+
+.toolbar h1 {
+  padding: .45em .8em;
+  margin: 0;
+  font: 600 clamp(1.1rem, 2.2vw, 1.85rem)/1.1 Georgia, serif;
+}
+
+.toolbar-actions { display: flex; gap: 7px; pointer-events: auto; }
+.toolbar a, button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  padding: .6em .8em;
+  cursor: pointer;
+}
+.toolbar a { font-size: .85rem; display: grid; place-items: center; }
+.toolbar svg { display: block; width: 19px; height: 19px; }
+button:hover:not(:disabled), a:hover { background: #354337; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid #ffe1a1; outline-offset: 3px; }
+canvas:focus-visible { outline-offset: -4px; }
+
+.controls {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  inset-inline: 14px;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.controls p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .4rem 1.1rem;
+  margin: 0;
+  padding: .44rem .78rem;
+  font-size: .83rem;
+}
+kbd { color: #ffd28a; font: 600 .83rem system-ui, sans-serif; }
+.touch-controls { display: none; }
+.nearby {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  z-index: 1;
+  padding: .26rem .58rem;
+  white-space: nowrap;
+  font-size: .8rem;
+  color: #251d14;
+  background: #ffe3a6;
+  border-color: #fff2ce;
+}
+.nearby:hover:not(:disabled) { background: #fff2ce; }
+.status {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: .8rem 1rem;
+  width: max-content;
+  max-width: 85%;
+  text-align: center;
+}
+
+dialog {
+  position: absolute;
+  inset: auto 0 max(23px, env(safe-area-inset-bottom));
+  margin: 0 auto;
+  width: min(550px, calc(100% - 28px));
+  max-width: none;
+  color: #fff1ce;
+  padding: 0;
+  border: 1px solid #d4a96b;
+  border-radius: 8px;
+  background: #17251f;
+  box-shadow: 0 12px 42px #07130ed9;
+}
+dialog::backdrop { background: #08140d66; }
+.dialog-body {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 17px;
+}
+.dialog-body img {
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: #293b2d;
+  border: 1px solid #a78149;
+  border-radius: 5px;
+}
+.dialog-copy header { display: flex; justify-content: space-between; align-items: center; gap: 7px; }
+.dialog-copy h2 { margin: 0; font: 600 1.25rem Georgia, serif; color: #ffd28a; }
+.dialog-copy p { margin: .65rem 0 .8rem; min-height: 3.1em; line-height: 1.5; }
+#close { padding: 0 .48em; font-size: 1.25rem; }
+#advance { font-size: .85rem; }
+
+@media (max-aspect-ratio: 4/5) {
+  .stage { width: 100vw; height: 100dvh; aspect-ratio: auto; }
+  dialog { position: fixed; }
+}
+
+@media (pointer: coarse) {
+  .controls { justify-items: stretch; }
+  .controls p { display: none; }
+  .touch-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 14px;
+  }
+  .dpad { display: grid; grid-template-columns: repeat(3, 42px); gap: 3px; }
+  .dpad button { padding: 0; height: 42px; font-size: 1.4rem; }
+  .dpad button:first-child { grid-column: 2; }
+  .dpad button:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .dpad button:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .dpad button:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .touch-controls button { pointer-events: auto; touch-action: none; user-select: none; }
+}
