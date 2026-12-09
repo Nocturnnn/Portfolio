@@ -49,3 +49,24 @@ test('meets the market vendor at his stall instead of calling from the plaza', a
   for (let step = 0; step < 100; step++) position = walkAlongStreet(...position, 2, 0);
   assert.equal(residentNear(...position)?.name, 'Afonso · Feira');
 });
+
+test('keeps feet off the plaza flowers, musician and trees while leaving the stone bend open', async () => {
+  const { canStand, residentNear } = await village;
+  for (const [x, y] of [[380, 252], [313, 374], [513, 252]]) assert(!canStand(x, y));
+  assert.equal(residentNear(503, 299)?.id, 'musico');
+
+  assert(canStand(320, 330));
+  const positions = [[320, 330]];
+  const visited = new Set(['320,330']);
+  for (let index = 0; index < positions.length; index++) {
+    const [x, y] = positions[index];
+    for (const [dx, dy] of [[2, 0], [-2, 0], [0, 2], [0, -2]]) {
+      const next = [x + dx, y + dy];
+      const key = next.join(',');
+      if (next[1] < 326 || next[0] > 343 || visited.has(key) || !canStand(...next)) continue;
+      visited.add(key);
+      positions.push(next);
+    }
+  }
+  assert(visited.has('262,416'), 'the stone path remains connected through its bend');
+});

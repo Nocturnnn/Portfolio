@@ -32,3 +32,6 @@ Use WASD ou as setas para andar e E para conversar com o morador próximo.
 Durante o diálogo, E avança a conversa e Esc fecha a janela. O botão no
 canto superior abre tela cheia onde houver suporte. As setas e o botão
 de conversa na tela atendem dispositivos com toque.
+
+Os títulos e os controles usam Silkscreen, distribuída sob a SIL Open Font
+License. A fonte e a licença estão em `assets/ui/`.
