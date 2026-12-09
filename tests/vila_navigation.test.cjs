@@ -4,7 +4,11 @@ const test = require('node:test');
 const village = import('../projetos/vila-do-lampiao/village.js');
 
 test('crosses the bridge in both directions from different parts of the deck', async () => {
-  const { walkAlongStreet } = await village;
+  const { canStand, walkAlongStreet } = await village;
+  for (const x of [661, 782]) {
+    assert(!canStand(x, 228), 'front lantern blocks the player footprint');
+    assert(canStand(x, 221), 'the deck behind the lantern stays open');
+  }
   for (const startY of [223, 229, 235]) {
     let position = [631, startY];
     for (let step = 0; step < 100; step++) position = walkAlongStreet(...position, 2, 0);

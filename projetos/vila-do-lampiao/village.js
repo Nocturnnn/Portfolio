@@ -86,8 +86,8 @@ const streets = [
     [697, 459], [667, 461], [616, 460], [587, 460], [569, 465], [551, 474],
     [526, 480], [501, 484], [472, 484]],
   // Bridge deck and the paved landing beyond the river.
-  [[602, 219], [642, 219], [656, 217], [677, 214], [707, 211], [737, 211],
-    [768, 214], [792, 218], [821, 216], [838, 219], [837, 235], [820, 247],
+  [[602, 219], [642, 218], [656, 214], [677, 213], [707, 211], [737, 211],
+    [768, 212], [792, 216], [821, 216], [838, 219], [837, 235], [820, 247],
     [794, 247], [776, 241], [750, 239], [710, 238], [684, 240], [656, 242],
     [631, 251], [601, 250]],
 ];
@@ -97,7 +97,6 @@ const obstacles = [
   [390, 249, 407, 275], [474, 247, 492, 275], [424, 265, 465, 282],
   [492, 256, 510, 275], [511, 270, 529, 285], // Musician and his case
   [374, 421, 404, 457], [486, 421, 516, 457], // Gate posts
-  [648, 244, 657, 254], [782, 244, 791, 255], // Bridge post bases
   [302, 345, 320, 363], // Trunk beside the southwest lane
   [573, 378, 621, 421], [594, 420, 702, 447], // Noticeboard and market stall
   ...residents.filter(resident => !resident.approach).map(({ x, y }) => [x - 6, y - 6, x + 6, y + 3]),
@@ -115,10 +114,14 @@ function contains(polygon, x, y) {
 
 // Check the footprint around the player's feet, including across joined streets.
 const radius = 4;
+const bridgeLanterns = [[661, 240], [782, 240]];
+const lanternClearanceX = 8 + radius;
+const lanternClearanceY = 14 + radius;
 const footOffsets = [[0, 0], [-radius, 0], [radius, 0], [0, -radius], [0, radius]];
 
 export function canStand(x, y) {
   return footOffsets.every(([dx, dy]) => streets.some(street => contains(street, x + dx, y + dy))) &&
+    !bridgeLanterns.some(([postX, postY]) => Math.hypot((x - postX) / lanternClearanceX, (y - postY) / lanternClearanceY) < 1) &&
     !obstacles.some(([left, top, right, bottom]) =>
       x + radius > left && x - radius < right && y + radius > top && y - radius < bottom);
 }
@@ -128,11 +131,16 @@ export function canStand(x, y) {
 const glideAngles = [0, 18, -18, 36, -36, 54, -54].map(angle => angle * Math.PI / 180);
 
 export function walkAlongStreet(x, y, dx, dy) {
-  for (const angle of glideAngles) {
+  const approachingLantern = dy === 0 && dx !== 0 && bridgeLanterns.some(([postX, postY]) =>
+    (postX - x) * Math.sign(dx) >= 0 && Math.abs(x - postX) < 18 && Math.abs(y - postY) < 23);
+  for (const candidate of glideAngles) {
+    const angle = approachingLantern && dx > 0 ? -candidate : candidate;
     const nextX = x + dx * Math.cos(angle) - dy * Math.sin(angle);
     const nextY = y + dx * Math.sin(angle) + dy * Math.cos(angle);
     if (canStand(nextX, nextY)) return [nextX, nextY];
   }
+  // Enter the deck on the north side when the post blocks a straight approach.
+  if (approachingLantern && canStand(x, y - Math.abs(dx))) return [x, y - Math.abs(dx)];
   return [x, y];
 }
 
@@ -154,6 +162,18 @@ export const foreground = [
       [457, 391], [457, 419], [452, 416], [443, 423], [434, 416], [430, 420],
       [430, 391], [424, 391], [424, 411], [415, 404], [406, 410], [406, 397],
       [392, 406], [392, 445], [376, 445], [376, 377], [373, 377]],
+  },
+  {
+    depth: 254,
+    outline: [[657, 222], [663, 222], [667, 227], [667, 232], [666, 240],
+      [668, 244], [666, 247], [666, 254], [656, 254], [656, 246], [654, 245],
+      [655, 240], [655, 232], [654, 229]],
+  },
+  {
+    depth: 255,
+    outline: [[778, 223], [784, 223], [788, 228], [788, 233], [787, 241],
+      [789, 245], [787, 248], [787, 255], [777, 255], [777, 247], [775, 246],
+      [776, 241], [776, 233], [775, 230]],
   },
   {
     depth: 246,
