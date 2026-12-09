@@ -1,5 +1,18 @@
 [
   {
+    "id": "cenario",
+    "arquivo": "assets/cenario/vila.webp",
+    "largura": 1672,
+    "altura": 941
+  },
+  {
+    "id": "jogador-costas",
+    "arquivo": "assets/cenario/jogador-costas.png",
+    "largura": 56,
+    "altura": 92,
+    "ancora": [34, 91]
+  },
+  {
     "id": "cafe",
     "arquivo": "assets/edificios/cafe.png",
     "largura": 496,

@@ -1,13 +1,10 @@
-export const tile = 32;
-export const columns = 32;
-export const rows = 18;
-export const width = columns * tile;
-export const height = rows * tile;
-export const spawn = { x: 481, y: 464 };
+export const width = 900;
+export const height = width * 941 / 1672;
+export const spawn = { x: 444, y: 354 };
 
 export const residents = [
   {
-    id: 'barista', name: 'Lia · Café', x: 521, y: 241, width: 22,
+    id: 'barista', name: 'Lia · Café', x: 473, y: 128, reach: 40,
     lines: [
       'Boa noite! Chegou bem na hora. Acabei de passar o último café do dia.',
       'O Nilo está tocando na praça. Se você ouvir a mesma música duas vezes, é porque ele ainda está escolhendo o final.',
@@ -15,28 +12,28 @@ export const residents = [
     ],
   },
   {
-    id: 'jardineiro', name: 'Bento · Horta', x: 182, y: 358, width: 28,
+    id: 'jardineiro', name: 'Bento · Horta', x: 158, y: 325, reach: 35,
     lines: [
       'Cuidado com as mudas! Estas aqui abrem à noite, quando a vila fica mais quieta.',
       'A água da estufa vem do riacho. Depois da ponte, o caminho sobe até o mirante.',
     ],
   },
   {
-    id: 'feirante', name: 'Rosa · Feira', x: 641, y: 490, width: 23,
+    id: 'feirante', name: 'Rosa · Feira', x: 645, y: 430, reach: 36,
     lines: [
       'Quer levar uma laranja? As menores são as mais doces. Aprendi isso vendendo as grandes primeiro.',
       'Deixei um recado no mural para quem chega tarde. Aqui, sempre tem alguém acordado.',
     ],
   },
   {
-    id: 'viajante', name: 'Tomás · Ponte', x: 805, y: 335, width: 23,
+    id: 'viajante', name: 'Tomás · Ponte', x: 714, y: 224, reach: 34,
     lines: [
       'Parei para ouvir o riacho. O som muda bem no meio da ponte.',
       'Eu ia seguir viagem hoje, mas a Lia disse que o café ainda estava quente. Acho que vou ficar mais um pouco.',
     ],
   },
   {
-    id: 'musico', name: 'Nilo · Praça', x: 566, y: 396, width: 29,
+    id: 'musico', name: 'Nilo · Praça', x: 510, y: 277, reach: 33,
     lines: [
       'Esta se chama Valsa do Lampião. Faço um verso novo quando alguém chega à vila.',
       'O seu começa na ponte ou junto da horta? Cada caminho rende uma melodia diferente.',
@@ -45,108 +42,62 @@ export const residents = [
   },
 ];
 
-export const bridge = { id: 'ponte', x: 797, y: 355, width: 180 };
-export const crossing = { top: 306, bottom: 342 };
-
-export const scenery = [
-  { id: 'cafe', x: 469, y: 224, width: 246, solid: [367, 164, 572, 220] },
-  { id: 'casa', x: 128, y: 162, width: 145, solid: [72, 119, 185, 159] },
-  { id: 'estufa', x: 176, y: 304, width: 186, solid: [99, 240, 250, 301] },
-  { id: 'mirante', x: 936, y: 238, width: 109, solid: [898, 196, 971, 232] },
-  { id: 'casa', x: 925, y: 500, width: 143, solid: [872, 459, 977, 498] },
-  { id: 'arvore', x: 477, y: 376, width: 113, solid: [461, 352, 493, 375] },
-  { id: 'mesa', x: 349, y: 244, width: 65, solid: [328, 226, 369, 244] },
-  { id: 'mesa', x: 577, y: 230, width: 69, solid: [555, 211, 599, 230] },
-  { id: 'banco', x: 417, y: 380, width: 62, solid: [394, 368, 440, 380] },
-  { id: 'banco', x: 520, y: 381, width: 55, solid: [500, 369, 538, 381] },
-  { id: 'mural', x: 614, y: 478, width: 65, solid: [590, 463, 635, 480] },
-  { id: 'portao', x: 479, y: 548, width: 130, solid: [420, 524, 442, 548] },
-  { id: 'floreira', x: 152, y: 381, width: 50, solid: [132, 367, 171, 379] },
-  { id: 'floreira', x: 216, y: 372, width: 44, solid: [198, 358, 234, 371] },
-  { id: 'floreira', x: 144, y: 418, width: 51, solid: [123, 405, 165, 418] },
-  { id: 'floreira', x: 206, y: 420, width: 53, solid: [186, 406, 227, 420] },
-  { id: 'floreira', x: 324, y: 221, width: 52 },
-  { id: 'floreira', x: 603, y: 226, width: 52 },
-  { id: 'arbusto', x: 467, y: 379, width: 48 },
-  { id: 'arbusto', x: 502, y: 380, width: 35 },
-  { id: 'arbusto', x: 261, y: 451, width: 80 },
-  { id: 'arbusto', x: 309, y: 450, width: 56 },
-  { id: 'arbusto', x: 353, y: 518, width: 61 },
-  { id: 'arbusto', x: 557, y: 531, width: 74 },
-  { id: 'arbusto', x: 680, y: 467, width: 72 },
-  { id: 'arbusto', x: 690, y: 255, width: 60 },
-  { id: 'arbusto', x: 258, y: 300, width: 68 },
-  { id: 'arbusto', x: 271, y: 193, width: 83 },
-  { id: 'arbusto', x: 879, y: 274, width: 53 },
-  { id: 'arbusto', x: 910, y: 397, width: 65 },
-];
-
-const lanternLocations = [
-  [298, 234], [608, 252], [264, 372], [365, 439], [599, 424],
-  [695, 301], [872, 300], [885, 219], [560, 484], [677, 509], [242, 174],
-];
-
-export const lighting = [[475, 163, 107], [180, 260, 68], [936, 202, 62], [481, 490, 75]];
-for (const [x, y] of lanternLocations) {
-  scenery.push({ id: 'lampiao', x, y, width: 28, solid: [x - 4, y - 9, x + 4, y + 3] });
-  lighting.push([x + 5, y - 20, 53]);
-}
-
-function addTree(x, y, index) {
-  scenery.push({
-    id: 'arvore', x, y, width: 64 + (index * 23 % 36),
-    solid: [x - 16, y - 23, x + 16, y + 2],
-  });
-}
-
-for (let index = 0; index < 19; index++) {
-  const x = 20 + index * 55;
-  if (x > 335 && x < 595 || x > 710 && x < 855) continue;
-  addTree(x, 54 + index * 19 % 37, index);
-}
-for (let index = 0; index < 8; index++) {
-  const y = 114 + index * 61;
-  addTree(21 + index * 17 % 27, y, index);
-  addTree(1006 - index * 17 % 25, y + 8, index + 4);
-}
-for (const [index, [x, y]] of [
-  [71, 490], [157, 519], [233, 549], [306, 573], [365, 594],
-  [588, 593], [691, 568], [943, 586], [878, 560],
-  [660, 185], [674, 421], [683, 369], [284, 535], [292, 124], [861, 134], [88, 235],
-].entries()) addTree(x, y, index);
-
-export const riverColumn = row => 23 - Number(row < 4 || row > 12);
-
+// Polygons follow the visible flagstones, deck, garden aisles and bridge.
 const paths = [
-  [10, 6, 19, 13], [11, 4, 18, 7], [3, 5, 10, 6], [7, 6, 10, 11],
-  [3, 10, 11, 12], [6, 12, 10, 14], [19, 8, 22, 11], [19, 5, 21, 8],
-  [13, 13, 16, 17], [16, 14, 21, 16], [27, 9, 31, 10], [27, 6, 29, 14],
-  [27, 13, 30, 15],
+  [[275, 173], [340, 175], [344, 151], [520, 147], [582, 176], [633, 180],
+    [647, 218], [642, 253], [610, 258], [601, 306], [559, 328], [514, 342],
+    [482, 358], [375, 355], [351, 342], [298, 336], [271, 325], [260, 275], [270, 230]],
+  [[266, 221], [238, 210], [223, 165], [196, 149], [190, 121], [189, 93],
+    [210, 79], [235, 84], [249, 121], [251, 158], [272, 186], [311, 196]],
+  [[279, 308], [287, 347], [312, 370], [304, 394], [280, 430], [249, 440],
+    [240, 419], [258, 381], [267, 351], [249, 325]],
+  [[233, 319], [262, 311], [260, 354], [221, 352], [171, 355], [132, 346],
+    [127, 319], [131, 302], [147, 294], [170, 296], [181, 318]],
+  [[396, 337], [487, 341], [499, 373], [508, 391], [495, 414], [493, 475],
+    [388, 475], [392, 452], [386, 405], [379, 378]],
+  [[538, 319], [572, 316], [578, 346], [574, 390], [568, 416], [548, 413], [559, 380], [549, 345]],
+  [[546, 341], [577, 343], [587, 364], [620, 376], [629, 404], [671, 407],
+    [705, 436], [697, 452], [614, 460], [568, 448], [539, 453], [496, 448],
+    [486, 423], [511, 398], [520, 364]],
+  [[612, 215], [665, 216], [691, 218], [744, 219], [785, 217], [811, 215],
+    [840, 220], [844, 243], [794, 244], [765, 245], [736, 246], [694, 246],
+    [650, 246], [613, 254]],
+  [[805, 235], [799, 215], [805, 186], [794, 168], [763, 158],
+    [767, 141], [812, 148], [830, 184], [838, 236]],
 ];
 
-export function groundAt(column, row) {
-  const river = riverColumn(row);
-  if (column >= river && column < river + 3) return 'agua-animada';
-  if (column === river - 1) return 'margem-oeste';
-  if (column === river + 3) return 'margem-leste';
-  const variant = 1 + Number((column * 31 + row * 13) % 7 < 3);
-  const paved = paths.some(([left, top, right, bottom]) =>
-    column >= left && column <= right && row >= top && row <= bottom);
-  return (paved ? 'lajota-' : 'grama-') + variant;
+const obstacles = [
+  [421, 223, 470, 270], // Raised planter under the plaza tree
+  [392, 248, 408, 280], [475, 248, 490, 281], [511, 269, 528, 284],
+  [338, 132, 380, 162], [535, 137, 586, 161],
+  [382, 398, 398, 445], [491, 399, 505, 449], // Gate pillars
+  [573, 379, 618, 419], [621, 418, 689, 438], // Noticeboard and market counter
+  ...residents.map(({ x, y }) => [x - 6, y - 7, x + 6, y + 3]),
+];
+
+function contains(polygon, x, y) {
+  let inside = false;
+  for (let i = 0, last = polygon.length - 1; i < polygon.length; last = i++) {
+    const [ax, ay] = polygon[i];
+    const [bx, by] = polygon[last];
+    if ((ay > y) !== (by > y) && x < ax + (bx - ax) * (y - ay) / (by - ay)) inside = !inside;
+  }
+  return inside;
 }
-
-const solidRects = [
-  [516, 523, 538, 550],
-  ...scenery.flatMap(item => item.solid ? [item.solid] : []),
-  ...residents.map(({ x, y }) => [x - 7, y - 9, x + 7, y + 2]),
-];
 
 export function canStand(x, y) {
   const radius = 5;
-  if (x < 45 || x > width - 32 || y < 105 || y > height - 25) return false;
-  const river = riverColumn(Math.floor(y / tile)) * tile;
-  const onBridge = y >= crossing.top && y <= crossing.bottom;
-  if (!onBridge && x + radius > river - 8 && x - radius < river + 3 * tile + 8) return false;
-  return !solidRects.some(([left, top, right, bottom]) =>
+  if (!paths.some(path => contains(path, x, y))) return false;
+  return !obstacles.some(([left, top, right, bottom]) =>
     x + radius > left && x - radius < right && y + radius > top && y - radius < bottom);
 }
+
+export const foreground = [
+  { depth: 262, bounds: [365, 156, 511, 281], outline: [[368, 220], [391, 184], [443, 159],
+    [482, 183], [508, 219], [490, 233], [475, 233], [475, 254], [463, 272], [431, 273],
+    [413, 257], [419, 231], [391, 230]] },
+  { depth: 431, bounds: [367, 359, 531, 441], outline: [[369, 370], [380, 365], [380, 358],
+    [514, 358], [518, 370], [530, 375], [530, 417], [518, 429], [497, 429], [497, 390],
+    [478, 388], [474, 401], [440, 426], [421, 402], [414, 386], [399, 386], [399, 437],
+    [380, 441], [369, 430]] },
+];

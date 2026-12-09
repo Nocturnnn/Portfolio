@@ -1,30 +1,20 @@
 # Vila do Lampião
 
-Pacote de arte para montar o mapa explorável. As construções e os objetos
-são PNGs separados com transparência. O arquivo `assets.json` lista os
-tamanhos e as âncoras sugeridas, em pixels. Nos sprites, a âncora fica
-próxima aos pés. Use-a para posicionar e ordenar os personagens e objetos
-por profundidade.
+O mapa usa a arte aprovada de 1672 × 941 como cenário principal. Só foram
+retocados o personagem original, os marcadores e a interface impressa,
+que são desenhados pelo jogo. Os NPCs parados fazem parte do cenário.
+A posição dos moradores, as colisões, as máscaras de primeiro plano e os
+diálogos são definidos em `village.js`.
 
-## Animação
+Os arquivos em `assets/` incluem as peças separadas da etapa de criação.
+`assets.json` lista suas dimensões e âncoras. O jogo carrega a pintura,
+os retratos e as poses do personagem jogável. A folha de caminhada tem
+quadros de 96 × 96. As colunas são baixo, esquerda, direita e cima, e as
+linhas são a pose parada e os dois passos.
 
-- **Jogador** · folha de 384 × 288, em quadros de 96 × 96.
-  As colunas são baixo, esquerda, direita e cima. As linhas são a
-  pose parada e os dois passos do ciclo.
-- **Água** · quatro quadros horizontais de 64 × 64, com velocidade
-  sugerida de 5 quadros por segundo.
-- **NPCs** · uma pose estática por personagem.
-
-## Tela cheia
-
-A arte conserva o estilo pixel art. Para preservar os contornos e evitar
-borrões, desenhe o Canvas com `imageSmoothingEnabled = false` e aplique
-`image-rendering: pixelated` se ele for escalado por CSS. Em 1920 × 1080,
-uma área lógica de 960 × 540 permite ampliar a cena exatamente 2×.
-Em janelas com outras proporções, ajuste o enquadramento da câmera
-ou use margens para preservar uma escala inteira.
-
-A geometria do mapa, as colisões e os diálogos estão em `village.js`.
+O Canvas desenha o cenário na resolução da tela com suavização. Em
+janelas estreitas, a câmera segue o personagem e ajusta o enquadramento
+para preservar as proporções do mapa.
 
 ## Jogar
 

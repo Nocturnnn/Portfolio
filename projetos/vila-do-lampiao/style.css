@@ -17,10 +17,11 @@ body {
 
 .stage {
   position: relative;
-  width: min(100vw, 177.778dvh);
-  aspect-ratio: 16 / 9;
+  width: min(100vw, 177.683dvh);
+  aspect-ratio: 1672 / 941;
   overflow: hidden;
   isolation: isolate;
+  container-type: inline-size;
   background: #182e26;
 }
 
@@ -29,22 +30,13 @@ canvas {
   display: block;
   width: 100%;
   height: 100%;
-  image-rendering: pixelated;
-}
-
-.stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 49% 48%, transparent 43%, #0a1b1980 100%);
-  pointer-events: none;
 }
 
 .toolbar {
   position: absolute;
-  top: max(12px, env(safe-area-inset-top));
-  left: max(14px, env(safe-area-inset-left));
-  right: max(14px, env(safe-area-inset-right));
+  top: max(5px, .5cqw, env(safe-area-inset-top));
+  left: max(10px, 1.25cqw, env(safe-area-inset-left));
+  right: max(10px, 1.25cqw, env(safe-area-inset-right));
   display: flex;
   justify-content: space-between;
   align-items: start;
@@ -60,18 +52,28 @@ canvas {
 }
 
 .toolbar h1 {
-  padding: .45em .8em;
+  padding: .16em .57em;
   margin: 0;
-  font: 600 clamp(1.1rem, 2.2vw, 1.85rem)/1.1 Georgia, serif;
+  font: 600 clamp(1rem, 1.85cqw, 2.5rem)/1.12 Georgia, serif;
+  border-color: #be8f515c;
+  background: #161f18ed;
 }
 
-.toolbar-actions { display: flex; gap: 7px; pointer-events: auto; }
+.toolbar h1::before, .toolbar h1::after {
+  content: '❧' / '';
+  color: #c7924d;
+  font-size: .78em;
+}
+.toolbar h1::before { margin-inline-end: .35em; }
+.toolbar h1::after { margin-inline-start: .35em; }
+.toolbar-actions { display: flex; gap: 5px; pointer-events: auto; }
 .toolbar a, button {
   color: inherit;
   font: inherit;
   text-decoration: none;
   padding: .6em .8em;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 .toolbar a { font-size: .85rem; display: grid; place-items: center; }
 .toolbar svg { display: block; width: 19px; height: 19px; }
@@ -82,7 +84,7 @@ canvas:focus-visible { outline-offset: -4px; }
 
 .controls {
   position: absolute;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: max(7px, .8cqw, env(safe-area-inset-bottom));
   inset-inline: 14px;
   display: grid;
   justify-items: center;
@@ -95,10 +97,14 @@ canvas:focus-visible { outline-offset: -4px; }
   justify-content: center;
   gap: .4rem 1.1rem;
   margin: 0;
-  padding: .44rem .78rem;
-  font-size: .83rem;
+  padding: .23em .8em;
+  font: 600 clamp(.74rem, 1.38cqw, 1.6rem)/1.2 Georgia, serif;
+  background: #161f18ed;
+  border-color: #be8f515c;
 }
-kbd { color: #ffd28a; font: 600 .83rem system-ui, sans-serif; }
+.stage:has(dialog[open]) .controls { visibility: hidden; }
+.controls p span + span { padding-inline-start: .7em; border-inline-start: 1px solid #be8f5140; }
+kbd { color: #ffe4ad; font: inherit; }
 .touch-controls { display: none; }
 .nearby {
   position: absolute;
@@ -148,7 +154,6 @@ dialog::backdrop { background: #08140d66; }
 }
 .dialog-body img {
   object-fit: contain;
-  image-rendering: pixelated;
   background: #293b2d;
   border: 1px solid #a78149;
   border-radius: 5px;

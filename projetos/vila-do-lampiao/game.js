@@ -1,6 +1,5 @@
 import {
-  tile, columns, rows, width, height, spawn, residents, scenery, bridge,
-  lighting, groundAt, canStand,
+  width, height, spawn, residents, foreground, canStand,
 } from './village.js';
 
 const stage = document.querySelector('.stage');
@@ -24,15 +23,13 @@ const directions = {
   w: 'up', a: 'left', s: 'down', d: 'right',
 };
 const facingColumn = { down: 0, left: 1, right: 2, up: 3 };
+const waterfalls = [[726, 64, 10], [700, 161, 9], [711, 310, 12], [778, 418, 10]];
 const pressed = new Map();
 const fingers = new Map();
 const player = { ...spawn, facing: 'up', stride: 0 };
 const sprites = new Map();
-const shore = document.createElement('canvas');
-shore.width = width;
-shore.height = height;
-const wetTiles = [];
-const camera = { x: 0, y: 0 };
+const camera = { x: 0, y: 0, width, height };
+const usedSprites = new Set(['cenario', 'jogador', 'jogador-costas', ...residents.map(resident => resident.id)]);
 
 let ready = false;
 let target;
@@ -142,12 +139,16 @@ function nextLine() {
 }
 
 function resize() {
-  const ratio = stage.clientWidth / Math.max(1, stage.clientHeight);
-  const viewWidth = Math.min(width, Math.max(1, Math.round(height * ratio)));
-  const viewHeight = Math.min(height, Math.max(1, Math.round(viewWidth / ratio)));
-  canvas.width = viewWidth;
-  canvas.height = viewHeight;
-  context.imageSmoothingEnabled = false;
+  const displayWidth = Math.max(1, stage.clientWidth);
+  const displayHeight = Math.max(1, stage.clientHeight);
+  const ratio = displayWidth / displayHeight;
+  camera.width = Math.min(width, height * ratio);
+  camera.height = Math.min(height, width / ratio);
+  const scale = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(displayWidth * scale);
+  canvas.height = Math.round(displayHeight * scale);
+  context.imageSmoothingEnabled = true;
+  context.imageSmoothingQuality = 'high';
 }
 
 function update(delta) {
@@ -163,7 +164,7 @@ function update(delta) {
       return vertical > 0;
     });
     player.facing = activeDirection;
-    const distance = 126 * delta / Math.hypot(horizontal, vertical);
+    const distance = 112 * delta / Math.hypot(horizontal, vertical);
     const x = player.x + horizontal * distance;
     const y = player.y + vertical * distance;
     const oldX = player.x;
@@ -175,11 +176,11 @@ function update(delta) {
     player.stride = 0;
   }
   const previous = target;
-  let nearest = 42;
+  let nearest = Infinity;
   target = undefined;
   for (const resident of residents) {
     const distance = Math.hypot(resident.x - player.x, resident.y - player.y);
-    if (distance < nearest) {
+    if (distance <= resident.reach && distance < nearest) {
       target = resident;
       nearest = distance;
     }
@@ -191,130 +192,78 @@ function update(delta) {
   }
 }
 
-function paintGround() {
-  const ground = shore.getContext('2d', { alpha: false });
-  ground.imageSmoothingEnabled = false;
-  for (let row = 0; row < rows; row++) {
-    for (let column = 0; column < columns; column++) {
-      const name = groundAt(column, row);
-      const x = column * tile;
-      const y = row * tile;
-      const image = sprites.get(name).image;
-      if (name === 'agua-animada') {
-        wetTiles.push([x, y]);
-        ground.drawImage(image, 0, 0, 64, 64, x, y, tile, tile);
-      } else if (name.startsWith('lajota-')) {
-        drawPathTile(ground, image, column, row);
-      } else {
-        ground.drawImage(image, x, y, tile, tile);
-      }
-    }
-  }
-  ground.fillStyle = '#4c392a';
-  ground.fillRect(103, 325, 135, 104);
-  ground.strokeStyle = '#7a5a3b';
-  ground.lineWidth = 2;
-  ground.strokeRect(103, 325, 135, 104);
-  ground.fillStyle = '#594129';
-  for (const y of [340, 378, 416]) ground.fillRect(109, y, 123, 3);
-}
-
-function drawPathTile(ground, image, column, row) {
-  const x = column * tile;
-  const y = row * tile;
-  const paved = (dx, dy) => groundAt(column + dx, row + dy).startsWith('lajota-');
-  const tl = !paved(-1, 0) && !paved(0, -1) ? 7 : 0;
-  const tr = !paved(1, 0) && !paved(0, -1) ? 7 : 0;
-  const bl = !paved(-1, 0) && !paved(0, 1) ? 7 : 0;
-  const br = !paved(1, 0) && !paved(0, 1) ? 7 : 0;
-
-  ground.drawImage(sprites.get('grama-1').image, x, y, tile, tile);
-  ground.save();
-  ground.beginPath();
-  ground.moveTo(x + tl, y);
-  ground.lineTo(x + tile - tr, y);
-  ground.lineTo(x + tile, y + tr);
-  ground.lineTo(x + tile, y + tile - br);
-  ground.lineTo(x + tile - br, y + tile);
-  ground.lineTo(x + bl, y + tile);
-  ground.lineTo(x, y + tile - bl);
-  ground.lineTo(x, y + tl);
-  ground.closePath();
-  ground.clip();
-  ground.drawImage(image, x, y, tile, tile);
-  ground.restore();
-}
-
-function drawSprite({ id, x, y, width: spriteWidth }) {
-  const { image, largura, altura, ancora } = sprites.get(id);
-  const scale = spriteWidth / largura;
-  context.drawImage(image, Math.round(x - ancora[0] * scale), Math.round(y - ancora[1] * scale),
-    spriteWidth, Math.round(altura * scale));
-}
-
 function drawPlayer() {
-  const sprite = sprites.get('jogador');
+  context.fillStyle = '#3b2e2170';
+  context.strokeStyle = '#ffe9b5';
+  context.lineWidth = 1.2;
+  context.beginPath();
+  context.ellipse(player.x, player.y + 1, 18, 6, 0, 0, Math.PI * 2);
+  context.fill();
+  context.stroke();
+
+  if (player.facing === 'up' && !player.stride) {
+    const { image, ancora } = sprites.get('jogador-costas');
+    const scale = width / sprites.get('cenario').largura;
+    context.drawImage(image, player.x - ancora[0] * scale, player.y - ancora[1] * scale,
+      image.naturalWidth * scale, image.naturalHeight * scale);
+    return;
+  }
+  const { image } = sprites.get('jogador');
   const row = player.stride ? 1 + Math.floor(player.stride * 8) % 2 : 0;
   const column = facingColumn[player.facing];
-  context.fillStyle = '#101715a6';
-  context.beginPath();
-  context.ellipse(Math.round(player.x), Math.round(player.y + 1), 9, 4, 0, 0, Math.PI * 2);
-  context.fill();
-  context.strokeStyle = '#ffe7adbd';
-  context.stroke();
-  context.drawImage(sprite.image, column * 96, row * 96, 96, 96,
-    Math.round(player.x) - 25, Math.round(player.y) - 44, 50, 50);
+  context.drawImage(image, column * 96, row * 96, 96, 96,
+    player.x - 32, player.y - 56, 64, 64);
 }
 
-function drawLights(time) {
+function drawForeground() {
+  const { image } = sprites.get('cenario');
+  for (const { depth, bounds, outline } of foreground) {
+    const [left, top, right, bottom] = bounds;
+    if (player.y >= depth || player.x + 34 < left || player.x - 34 > right ||
+      player.y < top || player.y - 52 > bottom) continue;
+    context.save();
+    context.beginPath();
+    for (const [x, y] of outline) context.lineTo(x, y);
+    context.closePath();
+    context.clip();
+    context.drawImage(image, 0, 0, width, height);
+    context.restore();
+  }
+}
+
+function drawWater(time) {
+  if (reducedMotion.matches) return;
   context.save();
   context.globalCompositeOperation = 'screen';
-  for (const [x, y, radius] of lighting) {
-    const glow = context.createRadialGradient(x, y, 0, x, y, radius);
-    glow.addColorStop(0, 'rgba(201, 117, 37, .25)');
-    glow.addColorStop(0.45, 'rgba(161, 93, 26, .12)');
-    glow.addColorStop(1, 'rgba(161, 93, 26, 0)');
-    context.fillStyle = glow;
+  for (const [x, y, radius] of waterfalls) {
+    const pulse = Math.sin(time * 3 + x) * 0.035 + 0.055;
+    const light = context.createRadialGradient(x, y, 1, x, y, radius);
+    light.addColorStop(0, `rgba(188, 224, 231, ${pulse})`);
+    light.addColorStop(1, 'rgba(188, 224, 231, 0)');
+    context.fillStyle = light;
     context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-  }
-  if (!reducedMotion.matches) {
-    context.fillStyle = '#ffe492';
-    for (let index = 0; index < 14; index++) {
-      const x = 61 + index * 137 % 900 + 9 * Math.sin(time * .7 + index);
-      const y = 126 + index * 83 % 405 + 7 * Math.cos(time * .9 + index);
-      context.globalAlpha = .08 + .46 * Math.pow(.5 + .5 * Math.sin(time * 1.5 + index), 3);
-      context.fillRect(Math.round(x), Math.round(y), 2, 2);
-    }
   }
   context.restore();
 }
 
-const actors = [...scenery, ...residents];
 function render(timestamp) {
   const time = timestamp / 1000;
   const delta = Math.min(.035, time - (lastFrame ?? time));
   lastFrame = time;
   update(delta);
-  camera.x = Math.round(Math.max(0, Math.min(width - canvas.width, player.x - canvas.width / 2)));
-  camera.y = Math.round(Math.max(0, Math.min(height - canvas.height, player.y - canvas.height / 2)));
-  context.save();
+  camera.x = Math.max(0, Math.min(width - camera.width, player.x - camera.width / 2));
+  camera.y = Math.max(0, Math.min(height - camera.height, player.y - camera.height / 2));
+  context.setTransform(canvas.width / camera.width, 0, 0, canvas.height / camera.height, 0, 0);
   context.translate(-camera.x, -camera.y);
-  context.drawImage(shore, 0, 0);
-  const water = sprites.get('agua-animada');
-  const frame = reducedMotion.matches ? 0 : Math.floor(time * water.fps) % water.quadros;
-  for (const [x, y] of wetTiles) context.drawImage(water.image, frame * 64, 0, 64, 64, x, y, tile, tile);
-  drawSprite(bridge);
-  for (const actor of [...actors, player].sort((a, b) => a.y - b.y)) {
-    if (actor === player) drawPlayer();
-    else drawSprite(actor);
-  }
-  drawLights(time);
-  context.restore();
+  context.drawImage(sprites.get('cenario').image, 0, 0, width, height);
+  drawWater(time);
+  drawPlayer();
+  drawForeground();
 
   nearby.hidden = !target || Boolean(conversation);
   if (target && !conversation) {
-    nearby.style.left = 100 * (target.x - camera.x) / canvas.width + '%';
-    nearby.style.top = 100 * (target.y - camera.y - 48) / canvas.height + '%';
+    nearby.style.left = 100 * (target.x - camera.x) / camera.width + '%';
+    nearby.style.top = 100 * (target.y - camera.y - (target.id === 'viajante' ? 39 : 29)) / camera.height + '%';
   }
   requestAnimationFrame(render);
 }
@@ -324,13 +273,12 @@ async function load() {
   const response = await fetch('assets.json');
   if (!response.ok) throw new Error('Falha ao carregar a lista de assets');
   const catalog = await response.json();
-  await Promise.all(catalog.map(async entry => {
+  await Promise.all(catalog.filter(entry => usedSprites.has(entry.id)).map(async entry => {
     const image = new Image();
     image.src = entry.arquivo;
     await image.decode();
     sprites.set(entry.id, { ...entry, image });
   }));
-  paintGround();
   resize();
   new ResizeObserver(resize).observe(stage);
   ready = true;
