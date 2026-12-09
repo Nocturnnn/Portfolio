@@ -1,15 +1,17 @@
 # Vila do Lampião
 
-O mapa usa a arte aprovada de 1672 × 941 como cenário principal. Só foram
+O cenário usa a arte aprovada de 1672 × 941 preparada em 3344 × 1882
+para telas maiores. Só foram
 retocados o personagem original, os marcadores e a interface impressa,
 que são desenhados pelo jogo. Os NPCs parados fazem parte do cenário.
-A posição dos moradores, as colisões, as máscaras de primeiro plano e os
-diálogos são definidos em `village.js`.
+A posição dos moradores, os polígonos transitáveis e as silhuetas de
+primeiro plano são definidos em `village.js`. As colisões acompanham o
+contorno das ruas e da ponte. Bento e Rosa podem ser chamados da rua.
 
 Os arquivos em `assets/` incluem as peças separadas da etapa de criação.
 `assets.json` lista suas dimensões e âncoras. O jogo carrega a pintura,
 os retratos e as poses do personagem jogável. A folha de caminhada tem
-quadros de 96 × 96. As colunas são baixo, esquerda, direita e cima, e as
+quadros de 192 × 192. As colunas são baixo, esquerda, direita e cima, e as
 linhas são a pose parada e os dois passos.
 
 O Canvas desenha o cenário na resolução da tela com suavização. Em

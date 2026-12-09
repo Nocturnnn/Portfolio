@@ -2,15 +2,18 @@
   {
     "id": "cenario",
     "arquivo": "assets/cenario/vila.webp",
-    "largura": 1672,
-    "altura": 941
+    "largura": 3344,
+    "altura": 1882
   },
   {
     "id": "jogador-costas",
     "arquivo": "assets/cenario/jogador-costas.png",
-    "largura": 56,
-    "altura": 92,
-    "ancora": [34, 91]
+    "largura": 112,
+    "altura": 184,
+    "ancora": [
+      68,
+      182
+    ]
   },
   {
     "id": "cafe",
@@ -195,15 +198,15 @@
   {
     "id": "jogador",
     "arquivo": "assets/personagens/jogador.png",
-    "largura": 384,
-    "altura": 288,
+    "largura": 768,
+    "altura": 576,
     "quadro": [
-      96,
-      96
+      192,
+      192
     ],
     "ancora": [
-      48,
-      84
+      96,
+      168
     ],
     "colunas": [
       "baixo",

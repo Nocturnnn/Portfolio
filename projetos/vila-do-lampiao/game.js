@@ -24,6 +24,14 @@ const directions = {
 };
 const facingColumn = { down: 0, left: 1, right: 2, up: 3 };
 const waterfalls = [[726, 64, 10], [700, 161, 9], [711, 310, 12], [778, 418, 10]];
+const occluders = foreground.map(({ depth, outline }) => {
+  const path = new Path2D();
+  for (const [x, y] of outline) path.lineTo(x, y);
+  path.closePath();
+  const xs = outline.map(([x]) => x);
+  return { depth, path, left: Math.min(...xs), right: Math.max(...xs),
+    top: Math.min(...outline.map(([, y]) => y)) };
+});
 const pressed = new Map();
 const fingers = new Map();
 const player = { ...spawn, facing: 'up', stride: 0 };
@@ -139,12 +147,13 @@ function nextLine() {
 }
 
 function resize() {
-  const displayWidth = Math.max(1, stage.clientWidth);
-  const displayHeight = Math.max(1, stage.clientHeight);
+  const bounds = stage.getBoundingClientRect();
+  const displayWidth = Math.max(1, bounds.width);
+  const displayHeight = Math.max(1, bounds.height);
   const ratio = displayWidth / displayHeight;
   camera.width = Math.min(width, height * ratio);
   camera.height = Math.min(height, width / ratio);
-  const scale = Math.min(devicePixelRatio || 1, 2);
+  const scale = Math.min(devicePixelRatio || 1, 4096 / Math.max(displayWidth, displayHeight));
   canvas.width = Math.round(displayWidth * scale);
   canvas.height = Math.round(displayHeight * scale);
   context.imageSmoothingEnabled = true;
@@ -179,15 +188,20 @@ function update(delta) {
   let nearest = Infinity;
   target = undefined;
   for (const resident of residents) {
-    const distance = Math.hypot(resident.x - player.x, resident.y - player.y);
+    const { x, y } = resident.approach ?? resident;
+    const distance = Math.hypot(x - player.x, y - player.y);
     if (distance <= resident.reach && distance < nearest) {
       target = resident;
       nearest = distance;
     }
   }
   if (previous !== target) {
-    nearby.textContent = target ? (touch.matches ? 'Conversar' : 'E · Conversar') : '';
-    if (target) nearby.setAttribute('aria-label', 'Conversar com ' + target.name.split(' · ')[0]);
+    if (target) {
+      const name = target.name.split(' · ')[0];
+      const action = target.approach ? 'Chamar ' + name : 'Conversar';
+      nearby.textContent = touch.matches ? action : 'E · ' + action;
+      nearby.setAttribute('aria-label', target.approach ? action : 'Conversar com ' + name);
+    }
     talk.disabled = !target;
   }
 }
@@ -208,24 +222,21 @@ function drawPlayer() {
       image.naturalWidth * scale, image.naturalHeight * scale);
     return;
   }
-  const { image } = sprites.get('jogador');
+  const { image, quadro, ancora } = sprites.get('jogador');
+  const [frameWidth, frameHeight] = quadro;
+  const scale = 64 / frameWidth;
   const row = player.stride ? 1 + Math.floor(player.stride * 8) % 2 : 0;
   const column = facingColumn[player.facing];
-  context.drawImage(image, column * 96, row * 96, 96, 96,
-    player.x - 32, player.y - 56, 64, 64);
+  context.drawImage(image, column * frameWidth, row * frameHeight, frameWidth, frameHeight,
+    player.x - ancora[0] * scale, player.y - ancora[1] * scale, 64, frameHeight * scale);
 }
 
 function drawForeground() {
   const { image } = sprites.get('cenario');
-  for (const { depth, bounds, outline } of foreground) {
-    const [left, top, right, bottom] = bounds;
-    if (player.y >= depth || player.x + 34 < left || player.x - 34 > right ||
-      player.y < top || player.y - 52 > bottom) continue;
+  for (const { depth, path, left, right, top } of occluders) {
+    if (player.y >= depth || player.y + 7 < top || player.x + 32 < left || player.x - 32 > right) continue;
     context.save();
-    context.beginPath();
-    for (const [x, y] of outline) context.lineTo(x, y);
-    context.closePath();
-    context.clip();
+    context.clip(path);
     context.drawImage(image, 0, 0, width, height);
     context.restore();
   }
@@ -262,8 +273,9 @@ function render(timestamp) {
 
   nearby.hidden = !target || Boolean(conversation);
   if (target && !conversation) {
-    nearby.style.left = 100 * (target.x - camera.x) / camera.width + '%';
-    nearby.style.top = 100 * (target.y - camera.y - (target.id === 'viajante' ? 39 : 29)) / camera.height + '%';
+    const { x, y } = target.approach ? player : target;
+    nearby.style.left = 100 * (x - camera.x) / camera.width + '%';
+    nearby.style.top = 100 * (y - camera.y - (target.approach ? 51 : 39)) / camera.height + '%';
   }
   requestAnimationFrame(render);
 }
@@ -281,6 +293,7 @@ async function load() {
   }));
   resize();
   new ResizeObserver(resize).observe(stage);
+  window.addEventListener('resize', resize);
   ready = true;
   status.hidden = true;
   controls.hidden = false;
