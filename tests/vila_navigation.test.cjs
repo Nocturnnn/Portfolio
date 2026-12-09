@@ -35,3 +35,13 @@ test('keeps feet off landmarks and lets the player use the south gate', async ()
   for (let step = 0; step < 45; step++) position = walkAlongStreet(...position, 0, 3);
   assert(position[1] > 468);
 });
+
+test('meets the market vendor at his stall instead of calling from the plaza', async () => {
+  const { residentNear, spawn, walkAlongStreet } = await village;
+  assert.equal(residentNear(554, 321), undefined);
+
+  let position = [spawn.x, spawn.y];
+  for (let step = 0; step < 60; step++) position = walkAlongStreet(...position, 0, 2);
+  for (let step = 0; step < 100; step++) position = walkAlongStreet(...position, 2, 0);
+  assert.equal(residentNear(...position)?.name, 'Afonso · Feira');
+});

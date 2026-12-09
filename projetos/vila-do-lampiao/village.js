@@ -19,7 +19,7 @@ export const residents = [
     ],
   },
   {
-    id: 'feirante', name: 'Rosa · Feira', x: 645, y: 430, reach: 24, approach: { x: 554, y: 321 },
+    id: 'feirante', name: 'Afonso · Feira', x: 645, y: 429, reach: 35,
     lines: [
       'Quer levar uma laranja? As menores são as mais doces. Aprendi isso vendendo as grandes primeiro.',
       'Deixei um recado no mural para quem chega tarde. Aqui, sempre tem alguém acordado.',
@@ -41,6 +41,20 @@ export const residents = [
     ],
   },
 ];
+
+export function residentNear(x, y) {
+  let target;
+  let nearest = Infinity;
+  for (const resident of residents) {
+    const point = resident.approach ?? resident;
+    const distance = Math.hypot(point.x - x, point.y - y);
+    if (distance <= resident.reach && distance < nearest) {
+      target = resident;
+      nearest = distance;
+    }
+  }
+  return target;
+}
 
 // Walkable areas are traced against the painted streets and bridge deck.
 const streets = [
@@ -66,6 +80,11 @@ const streets = [
   [[409, 324], [493, 327], [490, 353], [483, 367], [481, 390], [483, 424],
     [488, 454], [489, 488], [436, 492], [410, 479], [411, 447], [408, 426],
     [408, 389], [403, 366]],
+  // The market lane branches off past the south gate, in front of the stall.
+  [[470, 464], [499, 469], [522, 465], [545, 458], [563, 446], [568, 431],
+    [579, 427], [592, 432], [597, 447], [626, 447], [672, 448], [698, 447],
+    [697, 459], [667, 461], [616, 460], [587, 460], [569, 465], [551, 474],
+    [526, 480], [501, 484], [472, 484]],
   // Bridge deck and the paved landing beyond the river.
   [[602, 219], [642, 219], [656, 217], [677, 214], [707, 211], [737, 211],
     [768, 214], [792, 218], [821, 216], [838, 219], [837, 235], [820, 247],
@@ -80,6 +99,7 @@ const obstacles = [
   [374, 421, 404, 457], [486, 421, 516, 457], // Gate posts
   [648, 244, 657, 254], [782, 244, 791, 255], // Bridge post bases
   [302, 345, 320, 363], // Trunk beside the southwest lane
+  [573, 378, 621, 421], [594, 420, 702, 447], // Noticeboard and market stall
   ...residents.filter(resident => !resident.approach).map(({ x, y }) => [x - 6, y - 6, x + 6, y + 3]),
 ];
 

@@ -9,7 +9,7 @@ tablado da ponte livre.
 A posição dos moradores, os polígonos transitáveis e as silhuetas de
 primeiro plano são definidos em `village.js`. As colisões acompanham o
 contorno das ruas e da ponte. Ao encontrar uma borda inclinada, o passo
-pode acompanhar a rua. Bento e Rosa podem ser chamados da rua.
+pode acompanhar a rua. Bento pode ser chamado da rua. Afonso atende na frente da banca.
 
 Os arquivos em `assets/` incluem as peças separadas da etapa de criação.
 `assets.json` lista suas dimensões e âncoras. O jogo carrega a pintura,

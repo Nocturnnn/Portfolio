@@ -1,5 +1,5 @@
 import {
-  width, height, spawn, residents, foreground, walkAlongStreet,
+  width, height, spawn, residents, residentNear, foreground, walkAlongStreet,
 } from './village.js';
 import { createAtmosphere } from './atmosphere.js';
 
@@ -194,16 +194,7 @@ function update(delta) {
     player.stride = 0;
   }
   const previous = target;
-  let nearest = Infinity;
-  target = undefined;
-  for (const resident of residents) {
-    const { x, y } = resident.approach ?? resident;
-    const distance = Math.hypot(x - player.x, y - player.y);
-    if (distance <= resident.reach && distance < nearest) {
-      target = resident;
-      nearest = distance;
-    }
-  }
+  target = residentNear(player.x, player.y);
   if (previous !== target) {
     if (target) {
       const name = target.name.split(' · ')[0];

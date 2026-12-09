@@ -192,12 +192,8 @@
   {
     "id": "feirante",
     "arquivo": "assets/personagens/feirante.png",
-    "largura": 39,
-    "altura": 68,
-    "ancora": [
-      19,
-      67
-    ]
+    "largura": 83,
+    "altura": 104
   },
   {
     "id": "viajante",
