@@ -26,14 +26,14 @@ export const residents = [
     ],
   },
   {
-    id: 'viajante', name: 'Tomás · Ponte', x: 714, y: 224, reach: 34,
+    id: 'viajante', name: 'Tomás · Ponte', x: 824, y: 214, reach: 31,
     lines: [
       'Parei para ouvir o riacho. O som muda bem no meio da ponte.',
       'Eu ia seguir viagem hoje, mas a Lia disse que o café ainda estava quente. Acho que vou ficar mais um pouco.',
     ],
   },
   {
-    id: 'musico', name: 'Nilo · Praça', x: 510, y: 277, reach: 33,
+    id: 'musico', name: 'Nilo · Praça', x: 502, y: 271, reach: 35,
     lines: [
       'Esta se chama Valsa do Lampião. Faço um verso novo quando alguém chega à vila.',
       'O seu começa na ponte ou junto da horta? Cada caminho rende uma melodia diferente.',
@@ -67,17 +67,19 @@ const streets = [
     [488, 454], [489, 488], [436, 492], [410, 479], [411, 447], [408, 426],
     [408, 389], [403, 366]],
   // Bridge deck and the paved landing beyond the river.
-  [[602, 219], [642, 221], [656, 219], [677, 216], [707, 214], [737, 214],
-    [768, 219], [792, 222], [821, 218], [838, 219], [837, 235], [820, 247],
-    [794, 247], [776, 239], [750, 239], [710, 239], [684, 240], [656, 242],
+  [[602, 219], [642, 219], [656, 217], [677, 214], [707, 211], [737, 211],
+    [768, 214], [792, 218], [821, 216], [838, 219], [837, 235], [820, 247],
+    [794, 247], [776, 241], [750, 239], [710, 238], [684, 240], [656, 242],
     [631, 251], [601, 250]],
 ];
 
 const obstacles = [
   [413, 230, 477, 269], // Planter and trunk
   [390, 249, 407, 275], [474, 247, 492, 275], [424, 265, 465, 282],
-  [511, 272, 529, 285], // Musician's case
+  [492, 256, 510, 275], [511, 270, 529, 285], // Musician and his case
   [374, 421, 404, 457], [486, 421, 516, 457], // Gate posts
+  [648, 244, 657, 254], [782, 244, 791, 255], // Bridge post bases
+  [302, 345, 320, 363], // Trunk beside the southwest lane
   ...residents.filter(resident => !resident.approach).map(({ x, y }) => [x - 6, y - 6, x + 6, y + 3]),
 ];
 
@@ -102,16 +104,26 @@ export function canStand(x, y) {
 }
 
 // Only the painted object is redrawn in front; its footprint controls depth.
+// Try progressively shallower approaches when the footprint hits an angled curb.
+const glideAngles = [0, 18, -18, 36, -36, 54, -54].map(angle => angle * Math.PI / 180);
+
+export function walkAlongStreet(x, y, dx, dy) {
+  for (const angle of glideAngles) {
+    const nextX = x + dx * Math.cos(angle) - dy * Math.sin(angle);
+    const nextY = y + dx * Math.sin(angle) + dy * Math.cos(angle);
+    if (canStand(nextX, nextY)) return [nextX, nextY];
+  }
+  return [x, y];
+}
+
 export const foreground = [
   {
     depth: 270,
-    outline: [[377, 210], [376, 203], [384, 201], [386, 187], [397, 181], [410, 180],
-      [413, 169], [426, 166], [435, 158], [447, 160], [456, 166], [469, 165],
-      [475, 176], [485, 176], [491, 187], [496, 195], [503, 201], [498, 210],
-      [490, 218], [481, 217], [479, 227], [472, 231], [463, 229], [463, 218],
-      [455, 218], [448, 230], [450, 246], [457, 256], [444, 258], [433, 254],
-      [431, 240], [427, 230], [416, 220], [410, 230], [401, 229], [398, 222],
-      [388, 224], [385, 219], [378, 218]],
+    outline: [[486, 246], [487, 240], [494, 237], [496, 231], [504, 230], [512, 235],
+      [514, 238], [519, 241], [515, 246], [514, 251], [512, 253], [523, 250],
+      [531, 248], [534, 253], [522, 258], [519, 263], [515, 267], [510, 268],
+      [510, 274], [505, 275], [503, 270], [499, 270], [498, 275], [492, 275],
+      [492, 268], [488, 262], [489, 252]],
   },
   {
     depth: 446,
@@ -124,10 +136,10 @@ export const foreground = [
       [392, 406], [392, 445], [376, 445], [376, 377], [373, 377]],
   },
   {
-    depth: 248,
-    outline: [[650, 236], [667, 236], [681, 234], [701, 233], [702, 231], [707, 231],
-      [708, 233], [730, 233], [740, 233], [740, 231], [745, 231], [746, 234],
-      [760, 236], [773, 237], [786, 237], [786, 249], [774, 249], [750, 245],
-      [727, 244], [702, 244], [680, 247], [663, 251], [650, 251]],
+    depth: 246,
+    outline: [[661, 239], [678, 235], [685, 235], [685, 233], [689, 233], [691, 235],
+      [701, 233], [707, 233], [707, 231], [711, 231], [714, 233], [735, 233],
+      [738, 231], [743, 231], [746, 234], [757, 235], [773, 238], [778, 239],
+      [778, 247], [772, 249], [754, 246], [732, 245], [711, 245], [687, 248], [662, 251]],
   },
 ];

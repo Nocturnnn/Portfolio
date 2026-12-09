@@ -1,6 +1,7 @@
 import {
-  width, height, spawn, residents, foreground, canStand,
+  width, height, spawn, residents, foreground, walkAlongStreet,
 } from './village.js';
+import { createAtmosphere } from './atmosphere.js';
 
 const stage = document.querySelector('.stage');
 const canvas = stage.querySelector('canvas');
@@ -8,6 +9,8 @@ const context = canvas.getContext('2d', { alpha: false });
 const status = document.querySelector('#loading');
 const controls = document.querySelector('.controls');
 const nearby = document.querySelector('#nearby');
+const nearbyName = document.querySelector('#nearby-name');
+const nearbyAction = document.querySelector('#nearby-action');
 const talk = document.querySelector('#talk');
 const fullscreen = document.querySelector('#fullscreen');
 const dialog = document.querySelector('dialog');
@@ -16,14 +19,21 @@ const portrait = document.querySelector('#portrait');
 const line = document.querySelector('#line');
 const advance = document.querySelector('#advance');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const touch = matchMedia('(pointer: coarse)');
 
 const directions = {
   ArrowUp: 'up', ArrowLeft: 'left', ArrowDown: 'down', ArrowRight: 'right',
   w: 'up', a: 'left', s: 'down', d: 'right',
 };
 const facingColumn = { down: 0, left: 1, right: 2, up: 3 };
-const waterfalls = [[726, 64, 10], [700, 161, 9], [711, 310, 12], [778, 418, 10]];
+const backgroundFoliage = [
+  { id: 'copa-esquerda', x: 300, y: 73, box: [259, 13, 342, 73], sway: .023, phase: .5 },
+  { id: 'copa-direita', x: 614, y: 59, box: [566, 9, 659, 59], sway: .018, phase: 2.7 },
+];
+const bridgeVisitor = residents.find(resident => resident.id === 'viajante');
+const worldSprites = [
+  { id: 'tomas-mapa', x: bridgeVisitor.x, y: bridgeVisitor.y, box: [693, 180, 731, 230], anchor: [711, 226], sway: 0, phase: 0 },
+  { id: 'arvore-praca', x: 442, y: 260, box: [368, 153, 507, 263], sway: .024, phase: 1.7 },
+];
 const occluders = foreground.map(({ depth, outline }) => {
   const path = new Path2D();
   for (const [x, y] of outline) path.lineTo(x, y);
@@ -37,7 +47,9 @@ const fingers = new Map();
 const player = { ...spawn, facing: 'up', stride: 0 };
 const sprites = new Map();
 const camera = { x: 0, y: 0, width, height };
-const usedSprites = new Set(['cenario', 'jogador', 'jogador-costas', ...residents.map(resident => resident.id)]);
+const usedSprites = new Set(['cenario', 'jogador', 'jogador-costas',
+  ...[...residents, ...backgroundFoliage, ...worldSprites].map(item => item.id)]);
+const atmosphere = context && createAtmosphere(context);
 
 let ready = false;
 let target;
@@ -174,12 +186,9 @@ function update(delta) {
     });
     player.facing = activeDirection;
     const distance = 112 * delta / Math.hypot(horizontal, vertical);
-    const x = player.x + horizontal * distance;
-    const y = player.y + vertical * distance;
     const oldX = player.x;
     const oldY = player.y;
-    if (canStand(x, player.y)) player.x = x;
-    if (canStand(player.x, y)) player.y = y;
+    [player.x, player.y] = walkAlongStreet(oldX, oldY, horizontal * distance, vertical * distance);
     player.stride = player.x !== oldX || player.y !== oldY ? player.stride + delta : 0;
   } else {
     player.stride = 0;
@@ -199,21 +208,22 @@ function update(delta) {
     if (target) {
       const name = target.name.split(' · ')[0];
       const action = target.approach ? 'Chamar ' + name : 'Conversar';
-      nearby.textContent = touch.matches ? action : 'E · ' + action;
+      nearbyName.textContent = name;
+      nearbyAction.textContent = action === 'Conversar' ? 'Conversar' : 'Chamar da rua';
       nearby.setAttribute('aria-label', target.approach ? action : 'Conversar com ' + name);
+      talk.textContent = target.approach ? action : 'Conversar com ' + name;
+    } else {
+      talk.textContent = 'Conversar';
     }
     talk.disabled = !target;
   }
 }
 
 function drawPlayer() {
-  context.fillStyle = '#3b2e2170';
-  context.strokeStyle = '#ffe9b5';
-  context.lineWidth = 1.2;
+  context.fillStyle = '#20181165';
   context.beginPath();
-  context.ellipse(player.x, player.y + 1, 18, 6, 0, 0, Math.PI * 2);
+  context.ellipse(player.x, player.y + 1, 9.5, 3, 0, 0, Math.PI * 2);
   context.fill();
-  context.stroke();
 
   if (player.facing === 'up' && !player.stride) {
     const { image, ancora } = sprites.get('jogador-costas');
@@ -242,18 +252,16 @@ function drawForeground() {
   }
 }
 
-function drawWater(time) {
-  if (reducedMotion.matches) return;
+function drawWorldSprite(sprite, time, motion) {
+  const { id, x, y, sway, phase, box, anchor = [x, y] } = sprite;
+  const [left, top, right, bottom] = box;
   context.save();
-  context.globalCompositeOperation = 'screen';
-  for (const [x, y, radius] of waterfalls) {
-    const pulse = Math.sin(time * 3 + x) * 0.035 + 0.055;
-    const light = context.createRadialGradient(x, y, 1, x, y, radius);
-    light.addColorStop(0, `rgba(188, 224, 231, ${pulse})`);
-    light.addColorStop(1, 'rgba(188, 224, 231, 0)');
-    context.fillStyle = light;
-    context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  context.translate(x, y);
+  if (motion && sway) {
+    const tilt = Math.sin(time * 1.35 + phase) * sway + Math.sin(time * 2.6 + phase) * sway * .28;
+    context.transform(1, 0, tilt, 1, 0, 0);
   }
+  context.drawImage(sprites.get(id).image, left - anchor[0], top - anchor[1], right - left, bottom - top);
   context.restore();
 }
 
@@ -266,17 +274,18 @@ function render(timestamp) {
   camera.y = Math.max(0, Math.min(height - camera.height, player.y - camera.height / 2));
   context.setTransform(canvas.width / camera.width, 0, 0, canvas.height / camera.height, 0, 0);
   context.translate(-camera.x, -camera.y);
+  const motion = !reducedMotion.matches;
   context.drawImage(sprites.get('cenario').image, 0, 0, width, height);
-  drawWater(time);
+  atmosphere.water(time, motion);
+  if (motion) for (const foliage of backgroundFoliage) drawWorldSprite(foliage, time, motion);
+  atmosphere.lights(time, motion);
+  for (const layer of worldSprites) if (layer.y <= player.y) drawWorldSprite(layer, time, motion);
   drawPlayer();
+  for (const layer of worldSprites) if (layer.y > player.y) drawWorldSprite(layer, time, motion);
   drawForeground();
+  atmosphere.fireflies(time, motion);
 
   nearby.hidden = !target || Boolean(conversation);
-  if (target && !conversation) {
-    const { x, y } = target.approach ? player : target;
-    nearby.style.left = 100 * (x - camera.x) / camera.width + '%';
-    nearby.style.top = 100 * (y - camera.y - (target.approach ? 51 : 39)) / camera.height + '%';
-  }
   requestAnimationFrame(render);
 }
 

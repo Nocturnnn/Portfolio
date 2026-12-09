@@ -14,7 +14,7 @@
   <main class="stage" aria-labelledby="game-title">
     <canvas aria-label="Mapa da Vila do Lampião" aria-describedby="instructions" tabindex="0"></canvas>
     <header class="toolbar">
-      <h1 id="game-title">Vila do Lampião</h1>
+      <h1 id="game-title"><span class="lantern-mark" aria-hidden="true"></span>Vila do Lampião</h1>
       <div class="toolbar-actions">
         <a href="../../#projetos">Portfólio</a>
         <button id="fullscreen" type="button" aria-label="Tela cheia" aria-pressed="false" title="Tela cheia" hidden>
@@ -28,10 +28,15 @@
     <p id="loading" class="status" role="status">Carregando a vila…</p>
     <noscript><p class="status">Ative o JavaScript para explorar a vila.</p></noscript>
 
-    <button id="nearby" type="button" class="nearby" hidden></button>
-
     <footer class="controls" hidden>
-      <p id="instructions"><span><kbd>WASD</kbd> / <kbd>Setas</kbd> · Mover</span><span><kbd>E</kbd> · Conversar</span></p>
+      <button id="nearby" type="button" class="nearby" hidden>
+        <kbd aria-hidden="true">E</kbd>
+        <span><strong id="nearby-name"></strong><span id="nearby-action"></span></span>
+      </button>
+      <p id="instructions">
+        <span><kbd>WASD</kbd> <kbd>↑ ↓ ← →</kbd> Mover</span>
+        <span><kbd>E</kbd> Conversar</span>
+      </p>
       <div class="touch-controls">
         <div class="dpad" role="group" aria-label="Mover personagem">
           <button type="button" data-direction="up" aria-label="Cima">↑</button>

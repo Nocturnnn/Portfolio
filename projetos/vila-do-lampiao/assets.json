@@ -1,5 +1,29 @@
 [
   {
+    "id": "arvore-praca",
+    "arquivo": "assets/cenario/arvore-praca.png",
+    "largura": 258,
+    "altura": 205
+  },
+  {
+    "id": "copa-esquerda",
+    "arquivo": "assets/cenario/copa-esquerda.png",
+    "largura": 154,
+    "altura": 112
+  },
+  {
+    "id": "copa-direita",
+    "arquivo": "assets/cenario/copa-direita.png",
+    "largura": 172,
+    "altura": 93
+  },
+  {
+    "id": "tomas-mapa",
+    "arquivo": "assets/cenario/tomas-mapa.png",
+    "largura": 71,
+    "altura": 93
+  },
+  {
     "id": "cenario",
     "arquivo": "assets/cenario/vila.webp",
     "largura": 3344,
