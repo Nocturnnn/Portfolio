@@ -126,7 +126,7 @@ img { display: block; max-width: 100%; }
 }
 
 h1, h2 { margin: 0; font-family: var(--serif); font-weight: 500; letter-spacing: -.055em; }
-h1 { font-size: clamp(7rem, 15vw, 19rem); line-height: .89; }
+h1 { font-size: clamp(5.5rem, 9.3vw, 12.5rem); line-height: .73; }
 h2 { font-size: clamp(4rem, 6.3vw, 9rem); line-height: .82; }
 h1 em, h2 em { font-weight: 500; }
 p { line-height: 1.63; }
@@ -559,7 +559,7 @@ dialog details p { margin-bottom: 0; }
   .hero-art { object-position: 55% 37%; }
   .hero-ridge { width: 92%; height: 25%; }
   .hero-copy { padding-block: clamp(2.7rem, 8vh, 5rem) 9rem; }
-  h1 { font-size: clamp(6.7rem, 23vw, 10rem); }
+  h1 { font-size: clamp(4.7rem, 16.6vw, 7.7rem); }
   h2 { font-size: clamp(3.45rem, 12.6vw, 5.35rem); }
   .hero-description { margin-top: 1.5rem; }
   .hero-mark { display: none; }
