@@ -60,13 +60,29 @@ newsletter.addEventListener("submit", (evento) => {
 const movimento = matchMedia("(prefers-reduced-motion: no-preference)");
 const raiz = document.documentElement;
 const abertura = document.querySelector(".hero");
+const discoEclipse = abertura.querySelector(".eclipse-disc");
+const controleEclipse = abertura.querySelector(".eclipse-control");
 const cenasAnimadas = [...document.querySelectorAll(".scene")];
 const controleMovimento = document.querySelector("#movimento");
 let pausado = false;
 let animando = false;
 let entrada;
 let quadro = 0;
+let repeticaoEclipse;
 
+if (typeof discoEclipse.animate === "function") {
+  controleEclipse.hidden = false;
+  controleEclipse.addEventListener("click", () => {
+    repeticaoEclipse?.cancel();
+    repeticaoEclipse = discoEclipse.animate([
+      { translate: "-50% 0", opacity: 0 },
+      { translate: "-27% 0", opacity: .78, offset: .24 },
+      { translate: "0% 0", opacity: 1, offset: .5 },
+      { translate: "27% 0", opacity: .78, offset: .76 },
+      { translate: "50% 0", opacity: 0 },
+    ], { duration: 2300, easing: "ease-in-out" });
+  });
+}
 function atualizarParallax() {
   quadro = 0;
   const alturaVisivel = innerHeight;
@@ -110,6 +126,7 @@ function ajustarMovimento() {
   } else {
     for (const cena of cenasAnimadas) cena.style.removeProperty("--travel");
     abertura.style.removeProperty("--hero-scroll");
+    repeticaoEclipse?.cancel();
   }
   agendarParallax();
 }

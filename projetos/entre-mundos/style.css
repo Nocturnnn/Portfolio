@@ -182,12 +182,12 @@ p { line-height: 1.63; }
   container-type: size;
   --art-ratio: 1.5;
   --art-x: .5;
-  --art-y: .44;
+  --art-y: .19;
   --halo-x: .72;
   --halo-y: .35;
   --halo-diameter: .42;
-  --eclipse-start: .016;
-  --eclipse-duration: .16;
+  --eclipse-start: 0;
+  --eclipse-duration: .38;
   transform: translate3d(0, calc(var(--travel, 0px) * .9), 0) scale(1.09);
 }
 
@@ -201,24 +201,19 @@ p { line-height: 1.63; }
   --cover-width: max(100cqw, calc(100cqh * var(--art-ratio)));
   --cover-height: calc(var(--cover-width) / var(--art-ratio));
   --phase: clamp(0, (var(--hero-scroll, 0) - var(--eclipse-start)) / var(--eclipse-duration), 1);
-  --flash: max(0, min((var(--phase) - .25) * 4, (.75 - var(--phase)) * 4));
+  --eclipse-light: min(var(--phase) * 2, (1 - var(--phase)) * 2);
   position: absolute;
   left: calc((100cqw - var(--cover-width)) * var(--art-x) + var(--cover-width) * var(--halo-x));
   top: calc((100cqh - var(--cover-height)) * var(--art-y) + var(--cover-height) * var(--halo-y));
   width: calc(var(--cover-width) * var(--halo-diameter));
   aspect-ratio: 1;
   translate: -50% -50%;
-  opacity: 0;
   pointer-events: none;
   /* Keep the animated rim above the carved faces in the artwork. */
   clip-path: polygon(-8% -12%, 108% -12%, 108% 52%, 87% 35%, 77% 23%, 64% 17%, 56% 9%, 48% 9%, 40% 16%, 25% 22%, 14% 32%, -8% 56%);
 }
 
-.motion .hero-eclipse {
-  opacity: clamp(0, min(var(--phase) * 6, (1 - var(--phase)) * 6), 1);
-}
-
-.hero-eclipse::before, .hero-eclipse::after {
+.hero-eclipse::before, .eclipse-disc {
   content: "";
   position: absolute;
   inset: 0;
@@ -227,17 +222,20 @@ p { line-height: 1.63; }
 
 .hero-eclipse::before {
   z-index: 1;
-  border: 2px solid #f6f4ee;
-  box-shadow: 0 0 .85rem .24rem #f4efdfb3, inset 0 0 .9rem #fff8df8c;
-  opacity: var(--flash);
+  border: clamp(2px, .26vw, 5px) solid #fff8e8;
+  box-shadow: 0 0 .55rem .11rem #fff8e6, 0 0 1.5rem .35rem #f2e9cd96, inset 0 0 1.15rem #ffefd6b5;
+  opacity: calc(.73 + var(--eclipse-light) * .27);
 }
 
-.hero-eclipse::after {
-  translate: calc((var(--phase) - .5) * 115%) 0;
-  background: radial-gradient(circle at 66% 25%, #0c0c10, #020204 70%);
-  box-shadow: -.1rem -.1rem .42rem #e8e5de82;
-  opacity: .84;
+.eclipse-disc {
+  inset: 1%;
+  translate: calc((var(--phase) - .5) * 100%) 0;
+  background: #020203;
+  box-shadow: inset -.3rem .16rem .42rem #ffeed1, .16rem -.14rem .65rem #fff6ddb0;
+  opacity: 0;
 }
+
+.motion .eclipse-disc { opacity: calc(var(--eclipse-light) * .86); }
 
 .hero-ridge {
   position: absolute;
@@ -260,6 +258,20 @@ p { line-height: 1.63; }
 .hero .action span { color: var(--graphite); }
 .hero .action:hover { border-color: #d6d5da; background: #d6d5da; }
 .hero-description { margin: 2.45rem 0 1.6rem; font-size: clamp(1rem, 1.35vw, 1.27rem); }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem clamp(.8rem, 2vw, 1.65rem); }
+.eclipse-control {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #e5dacc;
+  font-size: .76rem;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+}
+.eclipse-control:hover { color: white; }
+:root:not(.motion) .eclipse-control { display: none; }
+
 .atmosphere {
   position: absolute;
   z-index: -1;
@@ -383,15 +395,16 @@ p { line-height: 1.63; }
 .constellation {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  align-items: center;
-  column-gap: clamp(1.5rem, 5vw, 6rem);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: "atlas heading" "atlas reading";
+  align-items: start;
+  gap: clamp(1.1rem, 2.7vw, 3.1rem) clamp(1.5rem, 5vw, 6rem);
   margin: clamp(3rem, 6vw, 7rem) var(--gutter) 0;
-  padding-top: clamp(1.4rem, 3vw, 3rem);
+  padding-block: clamp(1.4rem, 3vw, 3rem);
   border-top: 1px solid #30213c38;
 }
 
-.constellation-intro { grid-column: 1 / -1; }
+.constellation-intro { grid-area: heading; align-self: end; }
 .constellation-intro h3 {
   margin: 0;
   font: 500 clamp(2.7rem, 5.1vw, 6.4rem)/.9 var(--serif);
@@ -400,22 +413,43 @@ p { line-height: 1.63; }
 
 .constellation-intro p { margin: .8rem 0 0; max-width: 48ch; color: var(--graphite); }
 .constellation-board {
+  grid-area: atlas;
   position: relative;
   isolation: isolate;
-  min-height: 13rem;
-  aspect-ratio: 1.75;
-  color: #2c193b;
-  background: repeating-radial-gradient(ellipse at 50% 46%, transparent 0 20%, #58396b21 20.25% 20.55%, transparent 20.8% 32%),
-    radial-gradient(ellipse at 50% 46%, #cbb2e25c, transparent 68%);
-  mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
+  min-height: 15rem;
+  aspect-ratio: 1.5;
+  align-self: center;
+  color: #2a1937;
+  border: 1px solid #6656728c;
+  background: #eae5ed;
+}
+
+.constellation-board::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-radial-gradient(ellipse at 50% 46%, transparent 0 15%, #58396b24 15.2% 15.5%, transparent 15.7% 27%),
+    radial-gradient(ellipse at 50% 48%, #eae5ed38 32%, transparent 70%),
+    url("assets/atlas-celeste.webp") center / cover;
+  mix-blend-mode: multiply;
+}
+
+.constellation-board::after {
+  content: "";
+  position: absolute;
+  inset: .43rem;
+  border: 1px solid #66567252;
+  pointer-events: none;
 }
 
 .constellation-line {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: #755d8d;
-  opacity: .5;
+  background: #6e577e;
+  opacity: .68;
   pointer-events: none;
 }
 
@@ -443,7 +477,7 @@ p { line-height: 1.63; }
   translate: -50% -50%;
   border: 1px solid transparent;
   border-radius: 50%;
-  background: transparent;
+  background: radial-gradient(circle, #f5f0f6e0 15%, #f5f0f600 75%);
   color: inherit;
 }
 
@@ -452,13 +486,18 @@ p { line-height: 1.63; }
   top: 100%;
   left: 50%;
   translate: -50% 0;
-  font-size: .73rem;
+  padding: .13rem .35rem;
+  background: #f3eff2ef;
+  border: 1px solid #76638730;
+  font-size: .68rem;
+  font-weight: 580;
   letter-spacing: .12em;
   white-space: nowrap;
   text-transform: uppercase;
 }
 
 .constellation-node .star { height: 1.55rem; width: 1.55rem; }
+.node-nyx .star { height: 1.8rem; width: 1.8rem; }
 .constellation-node[aria-pressed="true"], .constellation-node:hover {
   border-color: #6b438e;
   background: #593478;
@@ -475,6 +514,7 @@ p { line-height: 1.63; }
 .node-sonhos { left: 23%; top: 73%; }
 
 .constellation-detail {
+  grid-area: reading;
   min-height: 11rem;
   padding-left: clamp(1.25rem, 3vw, 3rem);
   border-left: 1px solid #6244777a;
@@ -762,8 +802,8 @@ dialog details p { margin-bottom: 0; }
     --halo-x: .545;
     --halo-y: .346;
     --halo-diameter: .675;
-    --eclipse-start: .12;
-    --eclipse-duration: .42;
+    --eclipse-start: .045;
+    --eclipse-duration: .55;
   }
   .hero-ridge { width: 92%; height: 25%; }
   .hero-copy { padding-block: clamp(2.7rem, 8vh, 5rem) 9rem; }
@@ -776,8 +816,10 @@ dialog details p { margin-bottom: 0; }
   .myth-art { margin: 0; }
   .myth .copy { margin-top: 1.75rem; }
   .myth .copy, .contact .copy { padding-inline: var(--gutter); }
-  .constellation { grid-template-columns: 1fr; }
-  .constellation-board { margin-block: .9rem .3rem; }
+  .constellation {
+    grid-template-columns: 1fr;
+    grid-template-areas: "heading" "atlas" "reading";
+  }
   .constellation-detail { min-height: 10rem; padding: .1rem 0 0 .85rem; }
   .edge-mark { display: none; }
   .symbols { min-height: min(50rem, 114svh); align-items: start; }
@@ -793,6 +835,13 @@ dialog details p { margin-bottom: 0; }
   .footer-content { grid-template-columns: 1fr auto; gap: 2rem 1rem; }
   .footer-letter { grid-column: 1 / -1; }
   .footer-legal { gap: 1rem; flex-wrap: wrap; }
+}
+
+@media (max-width: 370px) {
+  .top { padding-inline: 4.5vw; }
+  .top nav { gap: .55rem; }
+  .top nav a { white-space: nowrap; }
+  .hero-actions .action { gap: .75rem; padding-inline: .8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
