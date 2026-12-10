@@ -59,6 +59,7 @@ newsletter.addEventListener("submit", (evento) => {
 
 const movimento = matchMedia("(prefers-reduced-motion: no-preference)");
 const raiz = document.documentElement;
+const indicadorRolagem = document.querySelector(".scroll-trace");
 const abertura = document.querySelector(".hero");
 const discoEclipse = abertura.querySelector(".eclipse-disc");
 const controleEclipse = abertura.querySelector(".eclipse-control");
@@ -69,6 +70,7 @@ let animando = false;
 let entrada;
 let quadro = 0;
 let repeticaoEclipse;
+let medidas;
 
 if (typeof discoEclipse.animate === "function") {
   controleEclipse.hidden = false;
@@ -85,25 +87,41 @@ if (typeof discoEclipse.animate === "function") {
 }
 function atualizarParallax() {
   quadro = 0;
-  const alturaVisivel = innerHeight;
-  const distanciaDaPagina = Math.max(1, raiz.scrollHeight - alturaVisivel);
-  const progresso = Math.max(0, Math.min(1, scrollY / distanciaDaPagina));
-  const amplitude = Math.min(62, innerWidth * .07);
-  const posicoes = animando ? cenasAnimadas.map((cena) => cena.getBoundingClientRect()) : [];
+  const rolagem = scrollY;
+  if (!medidas) {
+    const alturaVisivel = innerHeight;
+    medidas = {
+      alturaVisivel,
+      distanciaDaPagina: Math.max(1, raiz.scrollHeight - alturaVisivel),
+      amplitude: Math.min(innerWidth <= 700 ? 32 : 62, innerWidth * .07),
+      posicoes: cenasAnimadas.map((cena) => {
+        const { top, height } = cena.getBoundingClientRect();
+        return { cena, inicio: top + rolagem, altura: height };
+      }),
+    };
+  }
 
-  raiz.style.setProperty("--page-progress", progresso.toFixed(4));
-  for (const [indice, { top, bottom, height }] of posicoes.entries()) {
-    if (bottom < -80 || top > alturaVisivel + 80) continue;
-    const cena = cenasAnimadas[indice];
-    const fase = (alturaVisivel - height - top * 2) / (alturaVisivel + height);
-    const deslocamento = Math.max(-1, Math.min(1, fase)) * amplitude;
+  const progresso = Math.max(0, Math.min(1, rolagem / medidas.distanciaDaPagina));
+  indicadorRolagem.style.setProperty("--page-progress", progresso.toFixed(4));
+  if (!animando) return;
+
+  for (const { cena, inicio, altura } of medidas.posicoes) {
+    const topo = inicio - rolagem;
+    if (topo + altura < -80 || topo > medidas.alturaVisivel + 80) continue;
+    const fase = (medidas.alturaVisivel - altura - topo * 2) / (medidas.alturaVisivel + altura);
+    const deslocamento = Math.max(-1, Math.min(1, fase)) * medidas.amplitude;
     cena.style.setProperty("--travel", `${deslocamento.toFixed(2)}px`);
-    if (cena === abertura) cena.style.setProperty("--hero-scroll", Math.max(0, -top / height).toFixed(4));
+    if (cena === abertura) cena.style.setProperty("--hero-scroll", Math.max(0, -topo / altura).toFixed(4));
   }
 }
 
 function agendarParallax() {
   if (!quadro) quadro = requestAnimationFrame(atualizarParallax);
+}
+
+function invalidarMedidas() {
+  medidas = null;
+  agendarParallax();
 }
 
 function ajustarMovimento() {
@@ -132,11 +150,21 @@ function ajustarMovimento() {
 }
 
 addEventListener("scroll", agendarParallax, { passive: true });
-addEventListener("resize", agendarParallax);
-addEventListener("load", agendarParallax);
+addEventListener("resize", invalidarMedidas);
+addEventListener("load", invalidarMedidas);
 agendarParallax();
 
+if ("ResizeObserver" in window) {
+  const observadorTamanho = new ResizeObserver(invalidarMedidas);
+  for (const cena of cenasAnimadas) observadorTamanho.observe(cena);
+}
+
 if ("IntersectionObserver" in window) {
+  const observadorCenas = new IntersectionObserver((registros) => {
+    for (const { target, isIntersecting } of registros) target.classList.toggle("in-view", isIntersecting);
+  });
+  for (const cena of cenasAnimadas) observadorCenas.observe(cena);
+
   controleMovimento.addEventListener("click", () => {
     pausado = !pausado;
     ajustarMovimento();
