@@ -25,10 +25,13 @@
   <main id="conteudo">
     <section class="hero scene" id="inicio" aria-labelledby="hero-title">
       <div class="hero-stage">
-        <picture>
-          <source media="(max-width: 700px)" srcset="assets/hero-mobile.webp">
-          <img class="hero-art" src="assets/hero.webp" alt="Escultura de três faces com uma tocha, um eclipse e montanhas ao fundo" fetchpriority="high" width="1536" height="1024">
-        </picture>
+        <div class="hero-artboard">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/hero-mobile.webp">
+            <img class="hero-art" src="assets/hero.webp" alt="Escultura de três faces com uma tocha, um eclipse e montanhas ao fundo" fetchpriority="high" width="1536" height="1024">
+          </picture>
+          <span class="hero-eclipse" aria-hidden="true"></span>
+        </div>
         <span class="hero-ridge" aria-hidden="true"></span>
       </div>
       <div class="hero-copy">
@@ -54,6 +57,46 @@
         <p>Na <cite>Teogonia</cite> de Hesíodo, Nyx personifica a noite. Ela surge do Caos ao lado de Érebo, a escuridão, e dá origem ao Dia.</p>
         <button class="action" type="button" data-open="origens">Ler sobre as origens <span aria-hidden="true">⟶</span></button>
       </div>
+      <section class="constellation" aria-labelledby="constellation-title">
+        <div class="constellation-intro">
+          <h3 id="constellation-title">A linhagem da <em>noite</em></h3>
+          <p>Escolha uma estrela para explorar as relações de Nyx na <cite>Teogonia</cite>.</p>
+        </div>
+        <div class="constellation-board" data-active="nyx" role="group" aria-label="Estrelas da linhagem de Nyx">
+          <span class="constellation-line line-erebo" aria-hidden="true"></span>
+          <span class="constellation-line line-hemera" aria-hidden="true"></span>
+          <span class="constellation-line line-hipnos" aria-hidden="true"></span>
+          <span class="constellation-line line-sonhos" aria-hidden="true"></span>
+          <button class="constellation-node node-nyx" type="button" data-member="nyx" aria-pressed="true" aria-controls="constellation-detail"><i class="star" aria-hidden="true"></i><span>Nyx</span></button>
+          <button class="constellation-node node-erebo" type="button" data-member="erebo" aria-pressed="false" aria-controls="constellation-detail"><i class="star" aria-hidden="true"></i><span>Érebo</span></button>
+          <button class="constellation-node node-hemera" type="button" data-member="hemera" aria-pressed="false" aria-controls="constellation-detail"><i class="star" aria-hidden="true"></i><span>Hemera</span></button>
+          <button class="constellation-node node-hipnos" type="button" data-member="hipnos" aria-pressed="false" aria-controls="constellation-detail"><i class="star" aria-hidden="true"></i><span>Hipnos</span></button>
+          <button class="constellation-node node-sonhos" type="button" data-member="sonhos" aria-pressed="false" aria-controls="constellation-detail"><i class="star" aria-hidden="true"></i><span>Sonhos</span></button>
+        </div>
+        <div class="constellation-detail" id="constellation-detail" aria-live="polite" aria-atomic="true">
+          <article data-profile="nyx">
+            <h4>Nyx</h4>
+            <p>A Noite primordial nasce do Caos. A partir dela, Hesíodo traça uma linhagem que chega ao dia, ao sono e aos sonhos.</p>
+          </article>
+          <article data-profile="erebo" hidden>
+            <h4>Érebo</h4>
+            <p>Érebo é a escuridão. Também nascido do Caos, ele se une a Nyx, e dessa união nascem Éter, a claridade celeste, e Hemera, o Dia.</p>
+          </article>
+          <article data-profile="hemera" hidden>
+            <h4>Hemera</h4>
+            <p>Hemera personifica o Dia. Hesíodo imagina as duas se cruzando no limiar de uma mesma morada: quando uma sai, a outra entra.</p>
+          </article>
+          <article data-profile="hipnos" hidden>
+            <h4>Hipnos</h4>
+            <p>Hipnos personifica o Sono. Filho de Nyx e irmão de Tânatos, a Morte, ele percorre a terra e o mar com suavidade.</p>
+          </article>
+          <article data-profile="sonhos" hidden>
+            <h4>Sonhos</h4>
+            <p>Na genealogia de Hesíodo, Nyx também gera a tribo dos Sonhos, reunida entre as personificações que nascem da Noite.</p>
+          </article>
+          <p class="form-note">Hesíodo, <cite>Teogonia</cite>, versos 116–125, 211–225 e 744–766.</p>
+        </div>
+      </section>
       <span class="edge-mark" aria-hidden="true"><i class="star"></i></span>
       <div class="section-wave" aria-hidden="true"></div>
     </section>
@@ -91,7 +134,10 @@
           <label>Seu nome<input name="nome" autocomplete="name" maxlength="100" required></label>
           <label>Seu e-mail<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
           <label class="full">Sua mensagem<textarea name="mensagem" rows="3" maxlength="1200" required></textarea></label>
-          <button class="action full" type="submit">Enviar por e-mail <span aria-hidden="true">⟶</span></button>
+          <div class="contact-actions full">
+            <button class="action" type="submit">Enviar por e-mail <span aria-hidden="true">⟶</span></button>
+            <span class="lunar-seal" aria-hidden="true"><i class="star"></i></span>
+          </div>
           <p class="form-note full" id="contato-ajuda">Abre um rascunho no seu aplicativo de e-mail.</p>
           <p class="form-note full" id="contato-status" role="status"></p>
         </form>

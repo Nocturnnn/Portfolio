@@ -7,6 +7,29 @@ for (const botao of document.querySelectorAll("[data-open]")) {
 
 const contato = document.querySelector("#mensagem");
 const newsletter = document.querySelector("#newsletter");
+const camposContato = [...contato.querySelectorAll("input, textarea")];
+
+function atualizarSelo() {
+  contato.classList.toggle("has-writing", camposContato.some((campo) => campo.value.trim() !== ""));
+}
+
+contato.addEventListener("input", atualizarSelo);
+contato.addEventListener("change", atualizarSelo);
+addEventListener("pageshow", atualizarSelo);
+atualizarSelo();
+
+const constelacao = document.querySelector(".constellation-board");
+const estrelas = [...constelacao.querySelectorAll("[data-member]")];
+const perfis = document.querySelectorAll("#constellation-detail [data-profile]");
+
+for (const estrela of estrelas) {
+  estrela.addEventListener("click", () => {
+    const membro = estrela.dataset.member;
+    constelacao.dataset.active = membro;
+    for (const botao of estrelas) botao.setAttribute("aria-pressed", String(botao === estrela));
+    for (const perfil of perfis) perfil.hidden = perfil.dataset.profile !== membro;
+  });
+}
 
 function prepararEmail(formulario, assunto, corpo, status) {
   const destinatario = formulario.getAttribute("action");
@@ -36,6 +59,7 @@ newsletter.addEventListener("submit", (evento) => {
 
 const movimento = matchMedia("(prefers-reduced-motion: no-preference)");
 const raiz = document.documentElement;
+const abertura = document.querySelector(".hero");
 const cenasAnimadas = [...document.querySelectorAll(".scene")];
 const controleMovimento = document.querySelector("#movimento");
 let pausado = false;
@@ -54,9 +78,11 @@ function atualizarParallax() {
   raiz.style.setProperty("--page-progress", progresso.toFixed(4));
   for (const [indice, { top, bottom, height }] of posicoes.entries()) {
     if (bottom < -80 || top > alturaVisivel + 80) continue;
+    const cena = cenasAnimadas[indice];
     const fase = (alturaVisivel - height - top * 2) / (alturaVisivel + height);
     const deslocamento = Math.max(-1, Math.min(1, fase)) * amplitude;
-    cenasAnimadas[indice].style.setProperty("--travel", `${deslocamento.toFixed(2)}px`);
+    cena.style.setProperty("--travel", `${deslocamento.toFixed(2)}px`);
+    if (cena === abertura) cena.style.setProperty("--hero-scroll", Math.max(0, -top / height).toFixed(4));
   }
 }
 
@@ -83,6 +109,7 @@ function ajustarMovimento() {
     document.querySelectorAll(".reveal:not(.is-visible)").forEach((elemento) => entrada.observe(elemento));
   } else {
     for (const cena of cenasAnimadas) cena.style.removeProperty("--travel");
+    abertura.style.removeProperty("--hero-scroll");
   }
   agendarParallax();
 }
@@ -93,13 +120,6 @@ addEventListener("load", agendarParallax);
 agendarParallax();
 
 if ("IntersectionObserver" in window) {
-  const secaoContato = contato.closest("section");
-  const visibilidadeMinima = .1;
-  const observadorContato = new IntersectionObserver(([registro]) => {
-    secaoContato.classList.toggle("fog-visible", registro.intersectionRatio >= visibilidadeMinima);
-  }, { threshold: visibilidadeMinima });
-  observadorContato.observe(secaoContato);
-
   controleMovimento.addEventListener("click", () => {
     pausado = !pausado;
     ajustarMovimento();
