@@ -1,3 +1,29 @@
+const botaoMenu = document.querySelector(".menu-toggle");
+const menuPrincipal = document.querySelector("#menu-principal");
+const cabecalho = botaoMenu.closest(".top");
+const menuCompacto = matchMedia("(max-width: 700px), (max-width: 950px) and (max-height: 500px) and (pointer: coarse)");
+
+function fecharMenu() {
+  botaoMenu.setAttribute("aria-expanded", "false");
+}
+
+botaoMenu.hidden = false;
+botaoMenu.addEventListener("click", () => {
+  botaoMenu.setAttribute("aria-expanded", String(botaoMenu.getAttribute("aria-expanded") !== "true"));
+});
+menuCompacto.addEventListener("change", fecharMenu);
+menuPrincipal.addEventListener("click", (evento) => {
+  if (evento.target.closest("a")) fecharMenu();
+});
+document.addEventListener("pointerdown", (evento) => {
+  if (botaoMenu.getAttribute("aria-expanded") === "true" && !cabecalho.contains(evento.target)) fecharMenu();
+});
+cabecalho.addEventListener("keydown", (evento) => {
+  if (evento.key !== "Escape" || botaoMenu.getAttribute("aria-expanded") !== "true") return;
+  fecharMenu();
+  botaoMenu.focus();
+});
+
 for (const botao of document.querySelectorAll("[data-open]")) {
   botao.addEventListener("click", () => {
     const dialogo = document.getElementById(botao.dataset.open);
