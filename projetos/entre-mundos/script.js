@@ -93,6 +93,13 @@ addEventListener("load", agendarParallax);
 agendarParallax();
 
 if ("IntersectionObserver" in window) {
+  const secaoContato = contato.closest("section");
+  const visibilidadeMinima = .1;
+  const observadorContato = new IntersectionObserver(([registro]) => {
+    secaoContato.classList.toggle("fog-visible", registro.intersectionRatio >= visibilidadeMinima);
+  }, { threshold: visibilidadeMinima });
+  observadorContato.observe(secaoContato);
+
   controleMovimento.addEventListener("click", () => {
     pausado = !pausado;
     ajustarMovimento();

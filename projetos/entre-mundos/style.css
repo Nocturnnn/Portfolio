@@ -247,6 +247,16 @@ p { line-height: 1.63; }
 }
 .myth { --vapor-bottom: -12%; --vapor-left: -13%; --veil-right: -24%; --veil-bottom: 56%; }
 .contact { --vapor-left: -14%; --vapor-bottom: 6%; --veil-right: -29%; --veil-bottom: -12%; }
+
+.motion .contact .atmosphere {
+  opacity: 0;
+}
+
+.motion .contact.fog-visible .atmosphere {
+  opacity: 1;
+  transition: opacity .9s ease-out 1.5s;
+}
+
 /* The next section supplies the color beneath each contour. */
 .section-wave {
   position: absolute;
