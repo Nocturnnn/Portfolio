@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Entre Mundos, uma experiência editorial sobre tarô, símbolos e rituais.">
-  <meta name="theme-color" content="#151416">
-  <title>Entre Mundos · Tarô e rituais</title>
+  <meta name="description" content="NYX — Entre Mundos. Uma experiência editorial de tarô, rituais e mitologia lunar.">
+  <meta name="theme-color" content="#101010">
+  <title>Entre Mundos — NYX</title>
+  <link rel="preload" href="assets/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="bar">
-    <a class="brand" href="#inicio">NYX <span aria-hidden="true">✦</span></a>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top">
+    <a class="wordmark" href="#inicio" aria-label="NYX, início">NYX<span aria-hidden="true">✦</span></a>
     <nav aria-label="Navegação principal">
       <a href="#inicio">Início</a>
       <a href="#tarot">Tarô</a>
@@ -19,69 +21,148 @@
       <a href="#contato">Contato</a>
     </nav>
   </header>
-  <main>
-    <section class="hero" id="inicio">
+  <main id="conteudo">
+    <section class="hero scene" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/hero-mobile.webp">
+          <img class="hero-art" src="assets/hero.webp" alt="Hécate de três faces segura uma tocha diante de um eclipse, cercada por serpentes e montanhas" fetchpriority="high" width="1536" height="1024">
+        </picture>
+        <span class="hero-ridge" aria-hidden="true"></span>
+        <span class="mist" aria-hidden="true"></span>
+      </div>
       <div class="hero-copy">
-        <p class="eyebrow">Tarô · Símbolos · Rituais</p>
-        <h1>Entre<br><em>mundos</em></h1>
-        <p>Encontre clareza nos símbolos.<br>Escute o que muda em você.</p>
-        <a class="button" href="#tarot">Explorar o tarô</a>
+        <p class="eyebrow">Tarô · Rituais · Mitologia</p>
+        <h1 id="hero-title">Entre<br><em>mundos</em></h1>
+        <p class="hero-description">Encontre clareza nos símbolos.<br>Escute o que muda em você.</p>
+        <a class="action" href="#tarot">Explorar o tarô <span aria-hidden="true">⟶</span></a>
       </div>
+      <div class="hero-mark" aria-hidden="true"><i class="star"></i></div>
+      <div class="hero-edge" aria-hidden="true"></div>
     </section>
-    <section class="split tarot" id="tarot">
-      <img src="assets/tarot.webp" alt="Carta de tarô com uma figura suspensa entre luas e névoa violeta" width="768" height="512">
-      <div class="copy">
-        <p class="eyebrow">Leituras</p>
-        <h2>Um olhar para<br>o <em>futuro</em></h2>
-        <p>As cartas oferecem imagens para pensar o momento presente. Que padrões você reconhece? Que escolhas ainda estão abertas?</p>
-        <button class="button" type="button" data-open="leitura">Revelar uma carta</button>
+
+    <section class="paper tarot scene" id="tarot" aria-labelledby="tarot-title">
+      <div class="tarot-art reveal">
+        <span class="lunar-disc" aria-hidden="true"></span>
+        <span class="tarot-violet" aria-hidden="true"></span>
+        <img src="assets/tarot.webp" alt="O Enforcado, uma carta de tarô inclinada entre ramos e névoa lilás" width="768" height="512" loading="lazy" decoding="async">
+        <span class="phases tarot-phases" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       </div>
+      <div class="copy reveal">
+        <p class="eyebrow">Leituras de tarô</p>
+        <h2 id="tarot-title">Um olhar para<br>o <em>futuro</em></h2>
+        <p>As cartas dão forma a perguntas que ainda não sabemos fazer. Escolha uma carta e veja que novos caminhos ela sugere.</p>
+        <button class="action" type="button" data-open="leitura">Revelar uma carta <span aria-hidden="true">⟶</span></button>
+      </div>
+      <span class="edge-mark" aria-hidden="true"><i class="star"></i></span>
     </section>
-    <section class="ritual" id="rituais">
-      <div class="copy">
+
+    <section class="ritual scene" id="rituais" aria-labelledby="rituais-title">
+      <div class="ritual-art reveal">
+        <img src="assets/rituais.webp" alt="Cervo de pedra com chifres monumentais sob um céu escuro" width="768" height="512" loading="lazy" decoding="async">
+      </div>
+      <div class="ritual-chart" aria-hidden="true">
+        <span class="phases"><i></i><i></i><i></i><i></i><i></i></span>
+        <i class="star"></i>
+      </div>
+      <div class="copy reveal">
         <p class="eyebrow">Rituais cotidianos</p>
-        <h2>Magia no<br><em>cotidiano</em></h2>
-        <p>Faça uma pausa, escolha uma intenção e transforme um gesto simples em um momento de atenção.</p>
-        <button class="button outline" type="button" data-open="pausa">Experimentar um ritual</button>
+        <h2 id="rituais-title">Magia no<br><em>cotidiano</em></h2>
+        <p>Uma pausa antes de começar. Uma pergunta antes de decidir. Pequenos rituais para prestar atenção ao que importa.</p>
+        <button class="action action-outline" type="button" data-open="pausa">Explorar rituais <span aria-hidden="true">⟶</span></button>
       </div>
     </section>
-    <section class="split contact" id="contato">
-      <img src="assets/contato.webp" alt="Mão de mármore com serpente e uma lua escura suspensa acima dos dedos" width="768" height="512" loading="lazy">
-      <div class="copy">
+
+    <section class="paper contact scene" id="contato" aria-labelledby="contato-title">
+      <div class="contact-art reveal">
+        <span class="orbit" aria-hidden="true"><i class="star"></i></span>
+        <img src="assets/contato.webp" alt="Mão de mármore envolvida por uma serpente, apontando para uma lua escura" width="1536" height="1024" loading="lazy" decoding="async">
+        <span class="phases contact-phases" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="copy reveal">
         <p class="eyebrow">Contato</p>
-        <h2>O que <em>te traz</em><br>até aqui?</h2>
-        <p>Deixe uma pergunta ou uma ideia. Você pode copiar sua mensagem ao terminar.</p>
-        <form id="mensagem">
-          <label>Seu nome<input name="nome" autocomplete="name" required></label>
-          <label>Seu e-mail<input name="email" type="email" autocomplete="email" required></label>
-          <label class="full">Sua mensagem<textarea name="mensagem" rows="3" required></textarea></label>
-          <button class="button full" type="submit">Copiar mensagem</button>
-          <p id="status" class="full" role="status"></p>
+        <h2 id="contato-title">O que <em>te traz</em><br>até aqui?</h2>
+        <p>Uma pergunta sobre o projeto ou uma ideia de colaboração? Escreva para o criador de Entre Mundos.</p>
+        <form class="contact-form" id="mensagem" action="mailto:mateus.vitor2352@gmail.com" method="post" enctype="text/plain" aria-describedby="contato-ajuda">
+          <label>Seu nome<input name="nome" autocomplete="name" maxlength="100" required></label>
+          <label>Seu e-mail<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label class="full">Sua mensagem<textarea name="mensagem" rows="3" maxlength="1200" required></textarea></label>
+          <button class="action full" type="submit">Enviar por e-mail <span aria-hidden="true">⟶</span></button>
+          <p class="form-note full" id="contato-ajuda">Abre um rascunho no seu aplicativo de e-mail.</p>
+          <p class="form-note full" id="contato-status" role="status"></p>
         </form>
       </div>
     </section>
   </main>
-  <footer>
-    <a class="brand" href="#inicio">NYX <span aria-hidden="true">✦</span></a>
-    <span>Entre Mundos</span>
-    <a href="../../">Voltar ao portfólio</a>
+
+  <footer class="footer scene">
+    <div class="footer-mountains" aria-hidden="true"></div>
+    <div class="footer-content">
+      <div class="footer-identity">
+        <a class="wordmark" href="#inicio" aria-label="NYX, voltar ao início">NYX<span aria-hidden="true">✦</span></a>
+        <p>Entre Mundos é um projeto autoral de Mateus Vitor sobre tarô, mitologia e rituais cotidianos.</p>
+        <div class="social">
+          <a href="https://github.com/Nocturnnn" aria-label="GitHub de Mateus Vitor"><img src="assets/github.png" width="18" height="18" alt="" loading="lazy"></a>
+          <a href="https://www.linkedin.com/in/mateus-vitor-2a3ba7335/" aria-label="LinkedIn de Mateus Vitor"><img src="assets/linkedin.png" width="18" height="18" alt="" loading="lazy"></a>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Navegação do rodapé">
+        <a href="#inicio">Início</a>
+        <a href="#tarot">Tarô</a>
+        <a href="#rituais">Rituais</a>
+        <a href="#contato">Contato</a>
+        <a href="../../">Portfólio</a>
+      </nav>
+      <div class="footer-letter">
+        <h2 class="eyebrow">Newsletter</h2>
+        <p>Quer receber novidades do projeto? Envie um pedido de inscrição.</p>
+        <form id="newsletter" action="mailto:mateus.vitor2352@gmail.com" method="post" enctype="text/plain" aria-describedby="newsletter-ajuda">
+          <label class="sr-only" for="newsletter-email">Seu e-mail</label>
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" maxlength="254" required>
+          <button type="submit" aria-label="Solicitar inscrição por e-mail">⟶</button>
+        </form>
+        <p class="form-note" id="newsletter-ajuda">Solicitação por e-mail.</p>
+        <p class="form-note" id="newsletter-status" role="status"></p>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <small>© NYX · Entre Mundos</small>
+      <button class="text-button" type="button" data-open="privacidade">Privacidade</button>
+      <span class="star" aria-hidden="true"></span>
+    </div>
   </footer>
+
   <dialog id="leitura" aria-labelledby="carta">
     <form method="dialog"><button class="close" aria-label="Fechar leitura">×</button></form>
     <p class="eyebrow">Sua carta</p>
-    <h2 id="carta"></h2>
-    <p id="reflexao"></p>
-    <button class="button" id="outra" type="button">Revelar outra</button>
+    <div id="carta-resultado" aria-live="polite">
+      <h2 id="carta"></h2>
+      <p id="reflexao"></p>
+    </div>
+    <button class="action" id="outra" type="button">Revelar outra <span aria-hidden="true">⟶</span></button>
   </dialog>
   <dialog id="pausa" aria-labelledby="pausa-titulo">
-    <form method="dialog"><button class="close" aria-label="Fechar ritual">×</button></form>
-    <p class="eyebrow">Ritual de atenção</p>
+    <form method="dialog"><button class="close" aria-label="Fechar rituais">×</button></form>
+    <p class="eyebrow">Rituais cotidianos</p>
     <h2 id="pausa-titulo">Uma pausa</h2>
-    <ol>
-      <li>Sinta os pés apoiados e respire no seu ritmo.</li>
-      <li>Escolha uma palavra para guiar o resto do dia.</li>
-      <li>Escreva um pequeno gesto que combine com essa palavra.</li>
-    </ol>
+    <details open>
+      <summary>Se você está começando o dia</summary>
+      <p>Sinta os pés no chão e respire no seu ritmo. Escolha uma palavra para guiar as próximas horas e escreva um gesto que combine com ela.</p>
+    </details>
+    <details>
+      <summary>Se você precisa tomar uma decisão</summary>
+      <p>Escreva as opções e anote o que cada uma pede de você. Circule uma ação pequena e reversível que pode experimentar hoje.</p>
+    </details>
+    <details>
+      <summary>Se você está encerrando o dia</summary>
+      <p>Registre algo que quer lembrar, algo que pode deixar para amanhã e uma pergunta para a qual ainda não tem resposta.</p>
+    </details>
+  </dialog>
+  <dialog id="privacidade" aria-labelledby="privacidade-titulo">
+    <form method="dialog"><button class="close" aria-label="Fechar privacidade">×</button></form>
+    <p class="eyebrow">Informações do projeto</p>
+    <h2 id="privacidade-titulo">Privacidade</h2>
+    <p>Os formulários preparam um rascunho no seu aplicativo de e-mail. Você escolhe se deseja enviá-lo. Esta página não armazena os dados digitados nem mantém uma lista de assinantes.</p>
   </dialog>
 </body>
 </html>
