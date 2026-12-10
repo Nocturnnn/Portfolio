@@ -22,13 +22,11 @@
 }
 
 :root {
-  --black: #101010;
-  --coal: #1c1c1c;
-  --paper: #e8e5df;
-  --mineral: #b5b3b0;
-  --graphite: #555350;
-  --purple: #796487;
-  --mist: #a394b0;
+  --black: #09090b;
+  --paper: #f1f0f3;
+  --graphite: #48454c;
+  --purple: #725290;
+  --mist: #bea4dc;
   --serif: Cormorant, Georgia, serif;
   --gutter: 9vw;
   --nav-height: 3.75rem;
@@ -40,6 +38,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
+:root:not(.motion) { scroll-behavior: auto; }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; }
@@ -95,6 +94,16 @@ img { display: block; max-width: 100%; }
 
 .top a:hover, .footer a:hover, .text-button:hover { color: #d1bbdf; }
 .scene { position: relative; isolation: isolate; overflow: clip; }
+.scroll-trace {
+  position: fixed;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: 2px;
+  pointer-events: none;
+  background: #b99bd8;
+  transform-origin: left;
+  transform: scaleX(var(--page-progress, 0));
+}
 .eyebrow {
   display: flex;
   align-items: center;
@@ -144,14 +153,14 @@ p { line-height: 1.63; }
 .action span { font: 400 1.25rem/1 Georgia, serif; color: #c6b5cf; transition: transform .25s; }
 .action:hover { background: #45384e; border-color: #45384e; color: #fff; }
 .action:hover span { transform: translateX(.2rem); }
-.action-outline { background: transparent; border-color: #827b84; }
+.action-outline { background: #09090b9e; border-color: #827b84; }
 
 .hero {
   display: grid;
   align-items: center;
   min-height: 100svh;
-  background: #8e8a8d;
-  color: #fff9f3;
+  background: var(--black);
+  color: var(--paper);
 }
 
 .hero-stage, .hero-stage::after, .hero-art {
@@ -164,41 +173,84 @@ p { line-height: 1.63; }
 .hero-stage { z-index: -2; overflow: hidden; }
 .hero-stage::after {
   content: "";
-  background: linear-gradient(90deg, #211d24ba 0%, #211d2470 31%, transparent 59%);
+  background: linear-gradient(90deg, #09090b 1%, #09090bf0 20%, #09090b72 44%, transparent 66%),
+    linear-gradient(0deg, #09090b9c, transparent 31%);
 }
 
 .hero-art {
   object-fit: cover;
   object-position: center 44%;
-  transform: translateY(var(--drift, 0px)) scale(1.026);
+  filter: grayscale(1) contrast(1.27) brightness(.87);
+  transform: translate3d(0, calc(var(--travel, 0px) * .9), 0) scale(1.09);
 }
 
 .hero-ridge {
   position: absolute;
-  inset: auto auto -4% -3%;
-  width: 59%;
-  height: 35%;
+  inset: auto auto 0 0;
+  width: 67%;
+  height: 29%;
   background: url("assets/cordilheira.webp") left bottom / contain no-repeat;
-  mask-image: linear-gradient(90deg, black 40%, transparent 95%);
-  transform: translateY(calc(var(--drift, 0px) * -.6));
+  mask-image: linear-gradient(90deg, black 32%, transparent 94%);
+  filter: grayscale(1) contrast(1.29);
+  transform: translate3d(0, calc(var(--travel, 0px) * -.52), 0) scale(1.03);
 }
 
 .hero-copy {
   padding: clamp(4.25rem, 9vh, 8rem) var(--gutter) clamp(7rem, 18vh, 15rem);
-  animation: rise .85s ease-out both;
 }
 
+.motion .hero-copy { animation: rise .85s ease-out both; }
+.hero .eyebrow { color: #d5bee9; }
+.hero .action { background: var(--paper); border-color: var(--paper); color: var(--black); }
+.hero .action span { color: var(--purple); }
+.hero .action:hover { border-color: #d5bee9; background: #d5bee9; }
 .hero-description { margin: 2.45rem 0 1.6rem; font-size: clamp(1rem, 1.35vw, 1.27rem); }
-.mist {
+.atmosphere {
   position: absolute;
-  width: 70%;
-  height: 36%;
-  left: -6%;
-  bottom: 0;
-  background: radial-gradient(ellipse, #a18aaf61, transparent 68%);
-  filter: blur(22px);
-  animation: drift 19s ease-in-out infinite alternate;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  transform: translate3d(0, calc(var(--travel, 0px) * -.7), 0);
 }
+
+.atmosphere::before, .atmosphere::after {
+  content: "";
+  position: absolute;
+  background: var(--vapor, #7752b0);
+  mask: url("assets/nevoa.webp") center / 100% 100% no-repeat;
+}
+
+.atmosphere::before {
+  inset: auto auto var(--vapor-bottom, -11%) var(--vapor-left, -11%);
+  width: var(--vapor-width, 92%);
+  height: var(--vapor-height, 69%);
+  opacity: var(--vapor-opacity, .8);
+}
+
+.atmosphere::after {
+  inset: auto var(--veil-right, -15%) var(--veil-bottom, -4%) auto;
+  width: var(--veil-width, 76%);
+  height: var(--veil-height, 58%);
+  opacity: var(--veil-opacity, .62);
+  transform: scaleX(-1);
+  background: var(--veil, #b592e0);
+}
+
+.motion .atmosphere::before { animation: vapor 25s ease-in-out infinite alternate; }
+.motion .atmosphere::after { animation: veil 32s ease-in-out infinite alternate; }
+.hero { --vapor-bottom: -5%; --veil-bottom: 16%; --veil-right: -10%; }
+.hero .atmosphere { mix-blend-mode: screen; }
+.paper {
+  --vapor: #8e66b2;
+  --veil: #a580c4;
+  --vapor-opacity: .46;
+  --veil-opacity: .35;
+}
+.tarot { --vapor-bottom: -12%; --vapor-left: -13%; --veil-right: -24%; --veil-bottom: 56%; }
+.contact { --vapor-left: -14%; --vapor-bottom: 6%; --veil-right: -29%; --veil-bottom: -12%; }
+.ritual { --vapor-bottom: -13%; --vapor-left: 21%; --veil-bottom: 29%; --veil-right: -17%; }
+.ritual .atmosphere { mix-blend-mode: screen; }
+.footer { --vapor-left: -13%; --vapor-bottom: 27%; --veil-bottom: 42%; --vapor-opacity: .42; --veil-opacity: .35; }
 
 .hero-edge {
   position: absolute;
@@ -228,8 +280,9 @@ p { line-height: 1.63; }
   border-left: 0;
 }
 
-.hero-mark .star, .edge-mark .star { position: absolute; top: -.65rem; right: -.65rem; animation: glimmer 8s ease-in-out infinite; }
-.hero-mark { color: #1a161b; }
+.hero-mark .star, .edge-mark .star { position: absolute; top: -.65rem; right: -.65rem; }
+.hero-mark { color: #dfc7f8; border-color: #e0c9f258; }
+.motion .hero-mark .star, .motion .edge-mark .star { animation: glimmer 8s ease-in-out infinite; }
 
 .paper { background: var(--paper); }
 .paper::after {
@@ -255,13 +308,13 @@ p { line-height: 1.63; }
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: contain;
-  filter: drop-shadow(.3rem .45rem .4rem #231e283a);
-  transform: rotate(-3deg) scale(1.05);
+  filter: grayscale(1) contrast(1.18) drop-shadow(.3rem .45rem .4rem #1b171f59);
+  transform: translate3d(0, calc(var(--travel, 0px) * .83), 0) rotate(-3deg) scale(1.05);
 }
 
 .lunar-disc, .tarot-violet { position: absolute; }
-.lunar-disc { inset: 27% auto auto 12%; width: 35%; aspect-ratio: 1; border-radius: 50%; background: #1c1a1e; }
-.tarot-violet { inset: 22% 13% auto auto; width: 25%; height: 49%; background: #ab98b8; transform: rotate(-9deg); }
+.lunar-disc { inset: 27% auto auto 12%; width: 35%; aspect-ratio: 1; border-radius: 50%; background: var(--black); transform: translateY(calc(var(--travel, 0px) * -.45)); }
+.tarot-violet { inset: 22% 13% auto auto; width: 25%; height: 49%; background: #b19ac7; transform: translateY(calc(var(--travel, 0px) * -.7)) rotate(-9deg); }
 .phases { display: grid; justify-items: center; align-content: start; gap: .65rem; color: inherit; }
 .phases i { width: .53rem; height: .53rem; border-radius: 50%; box-shadow: inset 0 -.095rem currentColor; }
 .phases i:nth-child(2) { box-shadow: inset 0 -.19rem currentColor; }
@@ -282,7 +335,7 @@ p { line-height: 1.63; }
 
 .ritual .copy { padding: clamp(4rem, 8vw, 11rem) var(--gutter); }
 .ritual .copy > p:not(.eyebrow) { color: #ccc5c9; }
-.ritual-art { position: absolute; inset: 0 0 0 20%; z-index: -1; overflow: hidden; }
+.ritual-art { position: absolute; inset: 0 0 0 20%; z-index: -2; overflow: hidden; }
 .ritual-art img {
   position: absolute;
   right: 0;
@@ -292,7 +345,8 @@ p { line-height: 1.63; }
   object-fit: cover;
   object-position: 88% 36%;
   mask-image: linear-gradient(to right, transparent, black 32%);
-  transform: translateY(var(--drift, 0px)) scale(1.04);
+  filter: grayscale(1) contrast(1.33) brightness(.92);
+  transform: translate3d(0, calc(var(--travel, 0px) * 1.03), 0) scale(1.11);
 }
 
 .ritual-chart {
@@ -305,7 +359,8 @@ p { line-height: 1.63; }
 }
 
 .ritual-chart .phases { position: absolute; top: 18%; right: 8%; }
-.ritual-chart .star { position: absolute; bottom: 14%; left: -.65rem; animation: glimmer 6s ease-in-out infinite alternate; }
+.ritual-chart .star { position: absolute; bottom: 14%; left: -.65rem; }
+.motion .ritual-chart .star { animation: glimmer 6s ease-in-out infinite alternate; }
 
 .contact {
   min-height: clamp(44rem, 54vw, 85rem);
@@ -321,6 +376,8 @@ p { line-height: 1.63; }
   height: 116%;
   object-fit: cover;
   object-position: 50% center;
+  filter: grayscale(1) contrast(1.15) brightness(1.04);
+  transform: translate3d(0, calc(var(--travel, 0px) * .82), 0);
   mix-blend-mode: multiply;
   mask-image: linear-gradient(to bottom, transparent, black 12%, black 90%, transparent),
     linear-gradient(to right, black 76%, transparent);
@@ -335,9 +392,9 @@ p { line-height: 1.63; }
   aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid #342b3d48;
-  animation: orbit 90s linear infinite;
   pointer-events: none;
 }
+.motion .orbit { animation: orbit 90s linear infinite; }
 
 .orbit .star { position: absolute; left: 50%; top: -.65rem; color: var(--purple); }
 
@@ -365,20 +422,50 @@ textarea { resize: vertical; }
 .contact-form [role="status"], .footer-letter [role="status"] { font-weight: 650; }
 
 .footer {
-  margin-top: calc(clamp(2.5rem, 6vw, 7rem) * -1);
-  padding: clamp(6rem, 10vw, 12rem) var(--gutter) 2rem;
-  background: var(--black);
+  --ridge-height: clamp(4.5rem, 13vw, 13rem);
+  margin-top: calc(var(--ridge-height) * -1);
+  padding: calc(var(--ridge-height) + 2rem) var(--gutter) 2rem;
   color: var(--paper);
-  clip-path: polygon(0 11%, 8% 16%, 18% 18%, 28% 17%, 39% 13%, 52% 7%, 65% 3%, 77% 2%, 91% 5%, 100% 11%, 100% 100%, 0 100%);
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  z-index: -3;
+  inset: var(--ridge-height) 0 0;
+  background: linear-gradient(180deg, #09090be8, var(--black) 85%),
+    url("assets/montanhas.webp") center 56% / cover;
 }
 
 .footer-mountains {
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   inset: 0;
-  background: linear-gradient(180deg, transparent, #101010d9),
-    url("assets/montanhas.webp") 35% 38% / cover;
-  opacity: .73;
+  pointer-events: none;
+}
+
+.footer-mountains::before, .footer-mountains::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/cordilheira.webp") center top / 100% var(--ridge-height) no-repeat;
+  filter: grayscale(1) contrast(1.22);
+}
+
+.footer-mountains::before {
+  transform: translate3d(0, calc(var(--travel, 0px) * -.21), 0);
+  opacity: .66;
+}
+
+.footer-mountains::after {
+  inset: 11px 0 0;
+  background-size: 100% calc(var(--ridge-height) + 16px);
+  transform: scaleX(-1);
+  mask-image: linear-gradient(270deg, transparent, black 66%);
+}
+
+.footer .atmosphere {
+  mask-image: linear-gradient(180deg, transparent var(--ridge-height), black calc(var(--ridge-height) + 3rem));
 }
 
 .footer-content { display: grid; grid-template-columns: 1.05fr .6fr 1.15fr; gap: clamp(1.5rem, 6vw, 8rem); }
@@ -421,7 +508,8 @@ dialog details p { margin-bottom: 0; }
 
 @keyframes rise { from { opacity: 0; translate: 0 .85rem; } }
 @keyframes orbit { to { rotate: 1turn; } }
-@keyframes drift { to { transform: translateX(18%) translateY(-10%) scale(1.1); } }
+@keyframes vapor { to { transform: translate(19%, -15%) scale(1.2); } }
+@keyframes veil { to { transform: translate(-22%, 16%) scale(-1.13, 1.17); } }
 @keyframes glimmer { 50% { opacity: .45; transform: scale(.85); } }
 
 @media (max-width: 1000px) {
@@ -437,11 +525,11 @@ dialog details p { margin-bottom: 0; }
   .top .wordmark { position: static; font-size: 1.25rem; }
   .top nav { gap: clamp(.7rem, 3.1vw, 1.1rem); }
   .top nav a { font-size: .76rem; }
-  .hero { align-items: start; background: #615c63; }
+  .hero { align-items: start; --vapor-height: 51%; --vapor-width: 132%; --veil-width: 128%; --veil-bottom: 1%; }
   .hero-stage { top: clamp(16rem, 41svh, 22rem); height: auto; }
-  .hero-stage::after { background: linear-gradient(180deg, #615c63, #211d240f 24%, transparent 55%); }
+  .hero-stage::after { background: linear-gradient(180deg, var(--black), #09090b26 26%, transparent 52%, #09090b6b); }
   .hero-art { object-position: 55% 37%; }
-  .hero-ridge { inset: auto auto 0 -12%; width: 92%; height: 25%; }
+  .hero-ridge { width: 92%; height: 25%; }
   .hero-copy { padding-block: clamp(2.7rem, 8vh, 5rem) 9rem; }
   h1 { font-size: clamp(4.7rem, 16.6vw, 7.7rem); }
   h2 { font-size: clamp(3.45rem, 12.6vw, 5.35rem); }
@@ -464,7 +552,7 @@ dialog details p { margin-bottom: 0; }
   .contact-art { min-height: clamp(19rem, 85vw, 33rem); }
   .contact-art img { height: 100%; mask-image: linear-gradient(to bottom, transparent, black 12%, black 86%, transparent); }
   .contact .copy { padding-top: 1rem; }
-  .footer { padding-top: 4.5rem; clip-path: polygon(0 3%, 17% 4%, 33% 4%, 50% 2%, 69% 0, 85% .7%, 100% 2%, 100% 100%, 0 100%); }
+  .footer { --vapor-bottom: 41%; --veil-bottom: 25%; }
   .footer-content { grid-template-columns: 1fr auto; gap: 2rem 1rem; }
   .footer-letter { grid-column: 1 / -1; }
   .footer-legal { gap: 1rem; flex-wrap: wrap; }

@@ -55,18 +55,28 @@ newsletter.addEventListener("submit", (evento) => {
 });
 
 const movimento = matchMedia("(prefers-reduced-motion: no-preference)");
-const cenasAnimadas = document.querySelectorAll(".hero, .ritual");
+const raiz = document.documentElement;
+const cenasAnimadas = [...document.querySelectorAll(".scene")];
+const controleMovimento = document.querySelector("#movimento");
+let pausado = false;
+let animando = false;
 let entrada;
 let quadro = 0;
 
 function atualizarParallax() {
   quadro = 0;
-  for (const cena of cenasAnimadas) {
-    const { top, bottom } = cena.getBoundingClientRect();
-    if (bottom > 0 && top < innerHeight) {
-      const deslocamento = Math.max(-14, Math.min(14, -top * .028));
-      cena.style.setProperty("--drift", `${deslocamento}px`);
-    }
+  const alturaVisivel = innerHeight;
+  const distanciaDaPagina = Math.max(1, raiz.scrollHeight - alturaVisivel);
+  const progresso = Math.max(0, Math.min(1, scrollY / distanciaDaPagina));
+  const amplitude = Math.min(62, innerWidth * .07);
+  const posicoes = animando ? cenasAnimadas.map((cena) => cena.getBoundingClientRect()) : [];
+
+  raiz.style.setProperty("--page-progress", progresso.toFixed(4));
+  for (const [indice, { top, bottom, height }] of posicoes.entries()) {
+    if (bottom < -80 || top > alturaVisivel + 80) continue;
+    const fase = (alturaVisivel - height - top * 2) / (alturaVisivel + height);
+    const deslocamento = Math.max(-1, Math.min(1, fase)) * amplitude;
+    cenasAnimadas[indice].style.setProperty("--travel", `${deslocamento.toFixed(2)}px`);
   }
 }
 
@@ -75,8 +85,13 @@ function agendarParallax() {
 }
 
 function ajustarMovimento() {
-  if (movimento.matches) {
-    document.documentElement.classList.add("motion");
+  animando = movimento.matches && !pausado;
+  raiz.classList.toggle("motion", animando);
+  controleMovimento.hidden = !movimento.matches;
+  controleMovimento.textContent = pausado ? "Retomar animações" : "Pausar animações";
+  entrada?.disconnect();
+
+  if (animando) {
     entrada = new IntersectionObserver((registros) => {
       for (const registro of registros) {
         if (registro.isIntersecting) {
@@ -86,22 +101,22 @@ function ajustarMovimento() {
       }
     }, { threshold: .12 });
     document.querySelectorAll(".reveal:not(.is-visible)").forEach((elemento) => entrada.observe(elemento));
-    addEventListener("scroll", agendarParallax, { passive: true });
-    addEventListener("resize", agendarParallax);
-    agendarParallax();
-    return;
+  } else {
+    for (const cena of cenasAnimadas) cena.style.removeProperty("--travel");
   }
-
-  document.documentElement.classList.remove("motion");
-  entrada?.disconnect();
-  removeEventListener("scroll", agendarParallax);
-  removeEventListener("resize", agendarParallax);
-  cancelAnimationFrame(quadro);
-  quadro = 0;
-  for (const cena of cenasAnimadas) cena.style.removeProperty("--drift");
+  agendarParallax();
 }
 
+addEventListener("scroll", agendarParallax, { passive: true });
+addEventListener("resize", agendarParallax);
+addEventListener("load", agendarParallax);
+agendarParallax();
+
 if ("IntersectionObserver" in window) {
+  controleMovimento.addEventListener("click", () => {
+    pausado = !pausado;
+    ajustarMovimento();
+  });
   ajustarMovimento();
   movimento.addEventListener("change", ajustarMovimento);
 }

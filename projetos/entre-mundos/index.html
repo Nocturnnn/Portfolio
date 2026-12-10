@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="NYX — Entre Mundos. Uma experiência editorial de tarô, rituais e mitologia lunar.">
-  <meta name="theme-color" content="#101010">
+  <meta name="theme-color" content="#09090b">
   <title>Entre Mundos — NYX</title>
   <link rel="preload" href="assets/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -12,6 +12,7 @@
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <span class="scroll-trace" aria-hidden="true"></span>
   <header class="top">
     <a class="wordmark" href="#inicio" aria-label="NYX, início">NYX<span aria-hidden="true">✦</span></a>
     <nav aria-label="Navegação principal">
@@ -29,8 +30,8 @@
           <img class="hero-art" src="assets/hero.webp" alt="Hécate de três faces segura uma tocha diante de um eclipse, cercada por serpentes e montanhas" fetchpriority="high" width="1536" height="1024">
         </picture>
         <span class="hero-ridge" aria-hidden="true"></span>
-        <span class="mist" aria-hidden="true"></span>
       </div>
+      <div class="atmosphere" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow">Tarô · Rituais · Mitologia</p>
         <h1 id="hero-title">Entre<br><em>mundos</em></h1>
@@ -42,6 +43,7 @@
     </section>
 
     <section class="paper tarot scene" id="tarot" aria-labelledby="tarot-title">
+      <div class="atmosphere" aria-hidden="true"></div>
       <div class="tarot-art reveal">
         <span class="lunar-disc" aria-hidden="true"></span>
         <span class="tarot-violet" aria-hidden="true"></span>
@@ -61,6 +63,7 @@
       <div class="ritual-art reveal">
         <img src="assets/rituais.webp" alt="Cervo de pedra com chifres monumentais sob um céu escuro" width="768" height="512" loading="lazy" decoding="async">
       </div>
+      <div class="atmosphere" aria-hidden="true"></div>
       <div class="ritual-chart" aria-hidden="true">
         <span class="phases"><i></i><i></i><i></i><i></i><i></i></span>
         <i class="star"></i>
@@ -74,6 +77,7 @@
     </section>
 
     <section class="paper contact scene" id="contato" aria-labelledby="contato-title">
+      <div class="atmosphere" aria-hidden="true"></div>
       <div class="contact-art reveal">
         <span class="orbit" aria-hidden="true"><i class="star"></i></span>
         <img src="assets/contato.webp" alt="Mão de mármore envolvida por uma serpente, apontando para uma lua escura" width="1536" height="1024" loading="lazy" decoding="async">
@@ -97,6 +101,7 @@
 
   <footer class="footer scene">
     <div class="footer-mountains" aria-hidden="true"></div>
+    <div class="atmosphere" aria-hidden="true"></div>
     <div class="footer-content">
       <div class="footer-identity">
         <a class="wordmark" href="#inicio" aria-label="NYX, voltar ao início">NYX<span aria-hidden="true">✦</span></a>
@@ -128,6 +133,7 @@
     <div class="footer-legal">
       <small>© NYX · Entre Mundos</small>
       <button class="text-button" type="button" data-open="privacidade">Privacidade</button>
+      <button class="text-button" id="movimento" type="button" hidden>Pausar animações</button>
       <span class="star" aria-hidden="true"></span>
     </div>
   </footer>
