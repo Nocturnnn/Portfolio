@@ -137,7 +137,6 @@ function atualizarParallax() {
     const fase = (medidas.alturaVisivel - altura - topo * 2) / (medidas.alturaVisivel + altura);
     const deslocamento = Math.max(-1, Math.min(1, fase)) * medidas.amplitude;
     cena.style.setProperty("--travel", `${deslocamento.toFixed(2)}px`);
-    if (cena === abertura) cena.style.setProperty("--hero-scroll", Math.max(0, -topo / altura).toFixed(4));
   }
 }
 
@@ -169,7 +168,6 @@ function ajustarMovimento() {
     document.querySelectorAll(".reveal:not(.is-visible)").forEach((elemento) => entrada.observe(elemento));
   } else {
     for (const cena of cenasAnimadas) cena.style.removeProperty("--travel");
-    abertura.style.removeProperty("--hero-scroll");
     repeticaoEclipse?.cancel();
   }
   agendarParallax();
