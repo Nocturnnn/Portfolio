@@ -1,29 +1,9 @@
-const cartas = [
-  ["A Lua", "Que parte desta situação parece diferente quando você dá tempo à dúvida?"],
-  ["O Enforcado", "Que resposta aparece quando você muda o ponto de vista?"],
-  ["A Estrela", "Qual gesto pequeno poderia devolver espaço à esperança?"],
-  ["A Sacerdotisa", "O que você já percebeu, mas ainda não encontrou palavras para dizer?"],
-];
-
-let cartaAtual = -1;
-function revelarCarta() {
-  const deslocamento = 1 + Math.floor(Math.random() * (cartas.length - 1));
-  cartaAtual = cartaAtual < 0
-    ? Math.floor(Math.random() * cartas.length)
-    : (cartaAtual + deslocamento) % cartas.length;
-  const [titulo, reflexao] = cartas[cartaAtual];
-  document.querySelector("#carta").textContent = titulo;
-  document.querySelector("#reflexao").textContent = reflexao;
-}
-
 for (const botao of document.querySelectorAll("[data-open]")) {
   botao.addEventListener("click", () => {
     const dialogo = document.getElementById(botao.dataset.open);
-    if (dialogo.id === "leitura") revelarCarta();
     dialogo.showModal();
   });
 }
-document.querySelector("#outra").addEventListener("click", revelarCarta);
 
 const contato = document.querySelector("#mensagem");
 const newsletter = document.querySelector("#newsletter");
@@ -44,14 +24,14 @@ contato.addEventListener("submit", (evento) => {
   evento.preventDefault();
   const dados = new FormData(contato);
   const corpo = `Nome: ${dados.get("nome")}\r\nE-mail: ${dados.get("email")}\r\n\r\n${dados.get("mensagem")}`;
-  prepararEmail(contato, "Contato — Entre Mundos", corpo, document.querySelector("#contato-status"));
+  prepararEmail(contato, "Contato — NYX", corpo, document.querySelector("#contato-status"));
 });
 
 newsletter.addEventListener("submit", (evento) => {
   evento.preventDefault();
   const email = new FormData(newsletter).get("email");
-  const corpo = `Gostaria de receber novidades sobre Entre Mundos.\r\n\r\nE-mail: ${email}`;
-  prepararEmail(newsletter, "Pedido de inscrição — Entre Mundos", corpo, document.querySelector("#newsletter-status"));
+  const corpo = `Gostaria de receber novidades sobre NYX.\r\n\r\nE-mail: ${email}`;
+  prepararEmail(newsletter, "Pedido de inscrição — NYX", corpo, document.querySelector("#newsletter-status"));
 });
 
 const movimento = matchMedia("(prefers-reduced-motion: no-preference)");

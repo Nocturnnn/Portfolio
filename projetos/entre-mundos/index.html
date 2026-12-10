@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NYX — Entre Mundos. Uma experiência editorial de tarô, rituais e mitologia lunar.">
+  <meta name="description" content="NYX — A Noite Primordial. Uma experiência editorial sobre a personificação grega da noite.">
   <meta name="theme-color" content="#09090b">
-  <title>Entre Mundos — NYX</title>
+  <title>NYX — A Noite Primordial</title>
   <link rel="preload" href="assets/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -17,8 +17,8 @@
     <a class="wordmark" href="#inicio" aria-label="NYX, início">NYX<span aria-hidden="true">✦</span></a>
     <nav aria-label="Navegação principal">
       <a href="#inicio">Início</a>
-      <a href="#tarot">Tarô</a>
-      <a href="#rituais">Rituais</a>
+      <a href="#mito">O mito</a>
+      <a href="#simbolos">Símbolos</a>
       <a href="#contato">Contato</a>
     </nav>
   </header>
@@ -27,53 +27,53 @@
       <div class="hero-stage">
         <picture>
           <source media="(max-width: 700px)" srcset="assets/hero-mobile.webp">
-          <img class="hero-art" src="assets/hero.webp" alt="Hécate de três faces segura uma tocha diante de um eclipse, cercada por serpentes e montanhas" fetchpriority="high" width="1536" height="1024">
+          <img class="hero-art" src="assets/hero.webp" alt="Nyx em mármore, envolta em um véu diante de um eclipse escuro e montanhas" fetchpriority="high" width="1536" height="1024">
         </picture>
         <span class="hero-ridge" aria-hidden="true"></span>
       </div>
-      <div class="atmosphere" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow">Tarô · Rituais · Mitologia</p>
-        <h1 id="hero-title">Entre<br><em>mundos</em></h1>
-        <p class="hero-description">Encontre clareza nos símbolos.<br>Escute o que muda em você.</p>
-        <a class="action" href="#tarot">Explorar o tarô <span aria-hidden="true">⟶</span></a>
+        <p class="eyebrow">Mitologia grega</p>
+        <h1 id="hero-title">Nyx</h1>
+        <p class="hero-description">A noite primordial, nascida do Caos.</p>
+        <a class="action" href="#mito">Conhecer o mito <span aria-hidden="true">⟶</span></a>
       </div>
       <div class="hero-mark" aria-hidden="true"><i class="star"></i></div>
-      <div class="hero-edge" aria-hidden="true"></div>
+      <div class="section-wave" aria-hidden="true"></div>
     </section>
 
-    <section class="paper tarot scene" id="tarot" aria-labelledby="tarot-title">
+    <section class="paper myth scene" id="mito" aria-labelledby="mito-title">
+      <span class="legacy-anchor" id="tarot" aria-hidden="true"></span>
       <div class="atmosphere" aria-hidden="true"></div>
-      <div class="tarot-art reveal">
-        <span class="lunar-disc" aria-hidden="true"></span>
-        <span class="tarot-violet" aria-hidden="true"></span>
-        <img src="assets/tarot.webp" alt="O Enforcado, uma carta de tarô inclinada entre ramos e névoa lilás" width="768" height="512" loading="lazy" decoding="async">
-        <span class="phases tarot-phases" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <div class="myth-art reveal">
+        <img src="assets/mito.webp" alt="Perfil de Nyx em um camafeu de mármore com órbitas e folhas escuras" width="1536" height="1024" loading="lazy" decoding="async">
+        <span class="phases myth-phases" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       </div>
       <div class="copy reveal">
-        <p class="eyebrow">Leituras de tarô</p>
-        <h2 id="tarot-title">Um olhar para<br>o <em>futuro</em></h2>
-        <p>As cartas dão forma a perguntas que ainda não sabemos fazer. Escolha uma carta e veja que novos caminhos ela sugere.</p>
-        <button class="action" type="button" data-open="leitura">Revelar uma carta <span aria-hidden="true">⟶</span></button>
+        <p class="eyebrow">O mito</p>
+        <h2 id="mito-title">Nascida<br>do <em>Caos</em></h2>
+        <p>Na <cite>Teogonia</cite> de Hesíodo, Nyx personifica a noite. Ela surge do Caos ao lado de Érebo, a escuridão, e dá origem ao Dia.</p>
+        <button class="action" type="button" data-open="origens">Ler sobre as origens <span aria-hidden="true">⟶</span></button>
       </div>
       <span class="edge-mark" aria-hidden="true"><i class="star"></i></span>
+      <div class="section-wave" aria-hidden="true"></div>
     </section>
 
-    <section class="ritual scene" id="rituais" aria-labelledby="rituais-title">
-      <div class="ritual-art reveal">
-        <img src="assets/rituais.webp" alt="Cervo de pedra com chifres monumentais sob um céu escuro" width="768" height="512" loading="lazy" decoding="async">
+    <section class="symbols scene" id="simbolos" aria-labelledby="simbolos-title">
+      <span class="legacy-anchor" id="rituais" aria-hidden="true"></span>
+      <div class="symbols-art reveal">
+        <img src="assets/cervo-branco.webp" alt="Cervo branco com galhada marfim sobre fundo preto" width="1536" height="1024" loading="lazy" decoding="async">
       </div>
-      <div class="atmosphere" aria-hidden="true"></div>
-      <div class="ritual-chart" aria-hidden="true">
+      <div class="symbols-chart" aria-hidden="true">
         <span class="phases"><i></i><i></i><i></i><i></i><i></i></span>
         <i class="star"></i>
       </div>
       <div class="copy reveal">
-        <p class="eyebrow">Rituais cotidianos</p>
-        <h2 id="rituais-title">Magia no<br><em>cotidiano</em></h2>
-        <p>Uma pausa antes de começar. Uma pergunta antes de decidir. Pequenos rituais para prestar atenção ao que importa.</p>
-        <button class="action action-outline" type="button" data-open="pausa">Explorar rituais <span aria-hidden="true">⟶</span></button>
+        <p class="eyebrow">Símbolos de NYX</p>
+        <h2 id="simbolos-title">O véu<br>da <em>noite</em></h2>
+        <p>O eclipse, o véu e o cervo branco compõem uma leitura visual de Nyx. Cada figura mostra o que se revela quando a luz recua.</p>
+        <button class="action action-outline" type="button" data-open="iconografia">Explorar os símbolos <span aria-hidden="true">⟶</span></button>
       </div>
+      <div class="section-wave" aria-hidden="true"></div>
     </section>
 
     <section class="paper contact scene" id="contato" aria-labelledby="contato-title">
@@ -86,7 +86,7 @@
       <div class="copy reveal">
         <p class="eyebrow">Contato</p>
         <h2 id="contato-title">O que <em>te traz</em><br>até aqui?</h2>
-        <p>Uma pergunta sobre o projeto ou uma ideia de colaboração? Escreva para o criador de Entre Mundos.</p>
+        <p>Uma pergunta sobre Nyx ou uma ideia de colaboração? Escreva para o criador do projeto.</p>
         <form class="contact-form" id="mensagem" action="mailto:mateus.vitor2352@gmail.com" method="post" enctype="text/plain" aria-describedby="contato-ajuda">
           <label>Seu nome<input name="nome" autocomplete="name" maxlength="100" required></label>
           <label>Seu e-mail<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
@@ -100,12 +100,12 @@
   </main>
 
   <footer class="footer scene">
+    <div class="section-wave" aria-hidden="true"></div>
     <div class="footer-mountains" aria-hidden="true"></div>
-    <div class="atmosphere" aria-hidden="true"></div>
     <div class="footer-content">
       <div class="footer-identity">
         <a class="wordmark" href="#inicio" aria-label="NYX, voltar ao início">NYX<span aria-hidden="true">✦</span></a>
-        <p>Entre Mundos é um projeto autoral de Mateus Vitor sobre tarô, mitologia e rituais cotidianos.</p>
+        <p>Um projeto autoral de Mateus Vitor sobre Nyx, a personificação grega da noite.</p>
         <div class="social">
           <a href="https://github.com/Nocturnnn" aria-label="GitHub de Mateus Vitor"><img src="assets/github.png" width="18" height="18" alt="" loading="lazy"></a>
           <a href="https://www.linkedin.com/in/mateus-vitor-2a3ba7335/" aria-label="LinkedIn de Mateus Vitor"><img src="assets/linkedin.png" width="18" height="18" alt="" loading="lazy"></a>
@@ -113,8 +113,8 @@
       </div>
       <nav class="footer-nav" aria-label="Navegação do rodapé">
         <a href="#inicio">Início</a>
-        <a href="#tarot">Tarô</a>
-        <a href="#rituais">Rituais</a>
+        <a href="#mito">O mito</a>
+        <a href="#simbolos">Símbolos</a>
         <a href="#contato">Contato</a>
         <a href="../../">Portfólio</a>
       </nav>
@@ -131,37 +131,35 @@
       </div>
     </div>
     <div class="footer-legal">
-      <small>© NYX · Entre Mundos</small>
+      <small>© NYX</small>
       <button class="text-button" type="button" data-open="privacidade">Privacidade</button>
       <button class="text-button" id="movimento" type="button" hidden>Pausar animações</button>
       <span class="star" aria-hidden="true"></span>
     </div>
   </footer>
 
-  <dialog id="leitura" aria-labelledby="carta">
-    <form method="dialog"><button class="close" aria-label="Fechar leitura">×</button></form>
-    <p class="eyebrow">Sua carta</p>
-    <div id="carta-resultado" aria-live="polite">
-      <h2 id="carta"></h2>
-      <p id="reflexao"></p>
-    </div>
-    <button class="action" id="outra" type="button">Revelar outra <span aria-hidden="true">⟶</span></button>
+  <dialog id="origens" aria-labelledby="origens-titulo">
+    <form method="dialog"><button class="close" aria-label="Fechar origens">×</button></form>
+    <p class="eyebrow">O mito</p>
+    <h2 id="origens-titulo">As origens</h2>
+    <p>Hesíodo conta que do Caos nasceram Érebo e Nyx. Da união dos dois vieram Éter, a claridade celeste, e Hemera, o Dia.</p>
+    <p>Nyx também dá origem a Hipnos, o Sono, e aos Sonhos, entre outras personificações. Sua genealogia reúne a alternância entre luz e escuridão e a experiência de adormecer.</p>
+    <p class="form-note">Hesíodo, <cite>Teogonia</cite>, versos 116–125 e 211–225.</p>
   </dialog>
-  <dialog id="pausa" aria-labelledby="pausa-titulo">
-    <form method="dialog"><button class="close" aria-label="Fechar rituais">×</button></form>
-    <p class="eyebrow">Rituais cotidianos</p>
-    <h2 id="pausa-titulo">Uma pausa</h2>
+  <dialog id="iconografia" aria-labelledby="iconografia-titulo">
+    <form method="dialog"><button class="close" aria-label="Fechar símbolos">×</button></form>
+    <h2 id="iconografia-titulo">Símbolos</h2>
     <details open>
-      <summary>Se você está começando o dia</summary>
-      <p>Sinta os pés no chão e respire no seu ritmo. Escolha uma palavra para guiar as próximas horas e escreva um gesto que combine com ela.</p>
+      <summary>O véu</summary>
+      <p>O manto de Nyx enquadra o rosto e se abre como um céu noturno. As dobras de pedra misturam o corpo da deusa à paisagem.</p>
     </details>
     <details>
-      <summary>Se você precisa tomar uma decisão</summary>
-      <p>Escreva as opções e anote o que cada uma pede de você. Circule uma ação pequena e reversível que pode experimentar hoje.</p>
+      <summary>O eclipse</summary>
+      <p>A auréola escura deixa visível apenas a borda da luz. A imagem traduz o encontro entre Nyx e Hemera, a Noite e o Dia.</p>
     </details>
     <details>
-      <summary>Se você está encerrando o dia</summary>
-      <p>Registre algo que quer lembrar, algo que pode deixar para amanhã e uma pergunta para a qual ainda não tem resposta.</p>
+      <summary>O cervo branco</summary>
+      <p>Na composição do site, o cervo aparece como uma silhueta luminosa. A galhada marfim e o pelo branco ganham contorno à medida que emergem do fundo escuro.</p>
     </details>
   </dialog>
   <dialog id="privacidade" aria-labelledby="privacidade-titulo">
