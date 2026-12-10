@@ -32,6 +32,17 @@
     "id": "a-casa-da-meia-noite"
   },
   {
+    "image": "img/portifolio/entre-mundos.webp",
+    "link": "projetos/entre-mundos/",
+    "type": "Editorial",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "id": "entre-mundos"
+  },
+  {
     "image": "img/portifolio/vila-do-lampiao.webp",
     "link": "projetos/vila-do-lampiao/",
     "type": "Browser Game",
