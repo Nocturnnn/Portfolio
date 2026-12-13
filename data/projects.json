@@ -1,5 +1,20 @@
 [
   {
+    "image": "img/portifolio/lord-of-mysteries.jpg",
+    "link": "https://lord-of-mysteries-two.vercel.app/",
+    "type": "Editorial",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Parallax",
+      "Responsive Design",
+      "Performance"
+    ],
+    "featured": true,
+    "id": "lord-of-mysteries"
+  },
+  {
     "image": "img/portifolio/arcane.png",
     "link": "https://arcane-five-taupe.vercel.app/",
     "type": "Editorial",

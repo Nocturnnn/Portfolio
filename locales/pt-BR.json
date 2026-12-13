@@ -157,6 +157,8 @@
   "seo.description": "Desenvolvedor front-end e criador da NocturnShop. Sites, landing pages e aplicações web com React, Next.js e TypeScript. Disponível para projetos freelance.",
   "seo.imageAlt": "Mateus Vitor — desenvolvimento front-end e web design",
   "seo.jobTitle": "Desenvolvedor Front-end e Web Designer",
+  "project.lord-of-mysteries.title": "Lord of Mysteries — Clube do Tarô",
+  "project.lord-of-mysteries.description": "Site de fãs com névoa em camadas, animações de rolagem e uma entrada interativa para a carta do Louco. O Clube do Tarô reúne dez cartas ilustradas com fichas dos personagens. Feito com HTML, CSS e JavaScript puro, com imagens responsivas e carregamento sob demanda.",
   "project.a-casa-da-meia-noite.title": "A Casa da Meia-Noite — Mistério Interativo",
   "project.a-casa-da-meia-noite.description": "Mansão ilustrada de mistério com cômodos exploráveis, três pistas e um final secreto. Conheça uma bruxa, um vampiro e um fantasma, descubra sua criatura em um quiz e continue a aventura com progresso salvo no navegador. Inclui animações de rolagem, teias em SVG e layout responsivo.",
   "project.ecos-da-terra-media.title": "Ecos da Terra-média — Jornada Interativa em 3D",
