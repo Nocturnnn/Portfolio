@@ -3,7 +3,6 @@ document.addEventListener("DOMContentLoaded", () => {
     Astarion: {
       name: "Astarion",
       title: "Vampire Spawn",
-      image: "img/astarion.png",
       history: `
 Astarion é um elfo alto transformado em vampiro spawn sob o domínio cruel de Cazador Szarr, um poderoso vampiro de Baldur’s Gate.
 Durante mais de duzentos anos, viveu como escravo, sendo forçado a seduzir vítimas para alimentar seu mestre.
@@ -26,7 +25,6 @@ Entre sede de poder, trauma profundo e desejo por liberdade, Astarion luta para 
     Shadowheart: {
       name: "Shadowheart",
       title: "Cleric of Shar",
-      image: "img/shadowheart.png",
       history: `
 Shadowheart é uma meia-elfa devota à deusa Shar, Senhora da Noite e do Esquecimento.
 Criada dentro de um culto secreto, teve sua memória fragmentada como parte de um ritual de devoção, tornando-se uma arma moldada pela fé e pelo sigilo.
@@ -48,7 +46,6 @@ Ao longo da jornada, sua fé é posta à prova, forçando-a a confrontar verdade
     Laezel: {
       name: "Lae'zel",
       title: "Githyanki Warrior",
-      image: "img/Laezel.jfif",
       history: `
 Lae’zel é uma guerreira githyanki criada sob a rígida cultura militar de seu povo.
 Treinada desde a infância para exterminar mind flayers, ela vê o mundo através de disciplina, honra e superioridade racial.
@@ -70,7 +67,6 @@ Contudo, ao confrontar mentiras dentro de sua própria sociedade, Lae’zel enfr
     Gale: {
       name: "Gale",
       title: "Wizard of Waterdeep",
-      image: "img/Gale.jfif",
       history: `
 Gale é um mago prodigioso da cidade de Waterdeep.
 Antigo pupilo e amante da deusa Mystra, buscou poder arcano além de seus limites e acabou aprisionando em seu peito uma Netherese Destruction Orb — uma bomba mágica capaz de devastar cidades inteiras.
@@ -92,7 +88,6 @@ Sua jornada é marcada por culpa, ambição e o desejo de redenção diante da d
     Karlach: {
       name: "Karlach",
       title: "Infernal Engine",
-      image: "img/Karlach.jfif",
       history: `
 Karlach é uma tiefling que foi vendida ainda jovem para servir como soldado no exército de Zariel no Avernus.
 Seu coração foi substituído por um motor infernal, tornando-a uma arma viva movida a fogo demoníaco.
@@ -114,7 +109,6 @@ Agora livre do inferno, busca aproveitar cada momento de sua liberdade antes que
     Wyll: {
       name: "Wyll",
       title: "The Blade of Frontiers",
-      image: "img/Wyll.jfif",
       history: `
 Wyll é o filho do Grão-Duque de Baldur’s Gate, mas abandonou sua posição para se tornar um herói popular conhecido como “A Lâmina das Fronteiras”.
 Em busca de poder para proteger os inocentes, fez um pacto com a cambion Mizora.
@@ -136,7 +130,6 @@ Wyll luta para equilibrar honra, dever familiar e as consequências de sua ambi�
     Halsin: {
       name: "Halsin",
       title: "Druid of the Emerald Grove",
-      image: "img/Halsin.jfif",
       history: `
 Halsin é um elfo druida e Primeiro Druida do Bosque Esmeralda.
 Protetor incansável do equilíbrio natural, dedicou sua vida à preservação das terras selvagens contra corrupção e influência sombria.
@@ -159,7 +152,6 @@ Sábio, paciente e imponente, Halsin representa força tranquila — mas quando 
     Minthara: {
       name: "Minthara",
       title: "Drow Paladin",
-      image: "img/Minthara.jfif",
       history: `
 Minthara é uma drow da Casa Baenre, criada na cultura implacável de Menzoberranzan.
 Treinada para comandar e dominar, cresceu sob a doutrina de Lolth, onde fraqueza significa morte.
@@ -183,7 +175,6 @@ Ambiciosa e pragmática, ela acredita que poder é a única linguagem que o mund
     Jaheira: {
       name: "Jaheira",
       title: "High Harper Druid",
-      image: "img/Jaheira.jfif",
       history: `
 Jaheira é uma lendária heroína dos eventos anteriores de Baldur’s Gate e membro veterana dos Harpers.
 Meio-elfa experiente, lutou contra deuses mortos, tiranos e ameaças cósmicas.
@@ -207,7 +198,6 @@ Sua presença simboliza continuidade e legado dentro da saga.
     Withers: {
       name: "Withers",
       title: "Servant of Death",
-      image: "img/Withers Baldurs gate 3.jfif",
       history: `
 Withers é uma figura enigmática encontrada em uma cripta antiga.
 De aparência cadavérica e comportamento sereno, demonstra conhecimento profundo sobre morte, destino e as forças divinas que regem o mundo.
@@ -231,7 +221,6 @@ Ele raramente interfere diretamente — mas compreende mais do que aparenta.
     DarkUrge: {
       name: "The Dark Urge",
       title: "Origin of Blood",
-      image: "img/DarkUrge.jfif",
       history: `
 The Dark Urge é uma origem jogável marcada por impulsos violentos e memórias fragmentadas.
 Diferente dos demais protagonistas, sua história está diretamente ligada a Bhaal, o deus do assassinato.
@@ -255,7 +244,6 @@ Ele representa a batalha mais crua entre livre-arbítrio e destino.
     Emperor: {
       name: "The Emperor",
       title: "Mind Flayer",
-      image: "img/The emperor Baldurs gate 3.jfif",
       history: `
 The Emperor é um mind flayer incomum que mantém sua individualidade e consciência intactas.
 Diferente da maioria de sua espécie, ele rompeu com o Elder Brain e desenvolveu autonomia própria.
@@ -279,7 +267,6 @@ Ele representa a zona cinzenta entre monstro e aliado — uma mente brilhante pr
     Alfira: {
       name: "Alfira",
       title: "Tiefling Bard",
-      image: "img/Alfira _ Baldur's Gate 3.jfif",
       history: `
 Alfira é uma jovem tiefling barda refugiada após a destruição de Elturel.
 Sensível e artística, usa a música como forma de processar trauma e manter viva a esperança de seu povo.
@@ -303,7 +290,6 @@ Mesmo em meio ao caos da guerra e da corrupção, sua arte permanece como um lem
     Volo: {
       name: "Volo",
       title: "Wandering Scholar",
-      image: "img/Volo.jfif",
       history: `
 Volothamp Geddarm, conhecido como Volo, é um famoso — e exageradamente confiante — explorador e escritor.
 Autor de diversos guias sobre criaturas e regiões de Faerûn, mistura conhecimento genuíno com dramatização excessiva.
@@ -327,7 +313,6 @@ Ele é tanto alívio cômico quanto cronista involuntário da catástrofe.
     Mizora: {
       name: "Mizora",
       title: "Cambion Tempter",
-      image: "img/Mizora the devil.jfif",
       history: `
 Mizora é uma cambion a serviço de Zariel, arquidiaba de Avernus.
 Sedutora, manipuladora e implacável, ela firmou um pacto com Wyll, concedendo-lhe poder em troca de obediência.
@@ -351,7 +336,6 @@ Para ela, mortais são peças em um tabuleiro infernal — e cada acordo é uma 
     DameAylin: {
       name: "Dame Aylin",
       title: "Daughter of Selûne",
-      image: "img/Dame Ay.jfif",
       history: `
 Dame Aylin é uma aasimar e filha direta da deusa Selûne, deusa da lua.
 Conhecida também como a Nightsong, ela foi capturada e aprisionada por décadas como parte do ritual que sustentava a imortalidade de Ketheric Thorm.
@@ -376,7 +360,6 @@ Ela representa luz resiliente diante de corrupção e fanatismo.
     Isobel: {
       name: "Isobel",
       title: "Cleric of Selûne",
-      image: "img/Isobel.jfif",
       history: `
 Isobel é uma poderosa clériga de Selûne e filha de Ketheric Thorm.
 Após morrer tragicamente no passado, foi ressuscitada por intervenção divina, tornando-se símbolo de esperança contra a Shadow-Curse.
@@ -400,7 +383,6 @@ Sua existência é um desafio direto ao domínio de Myrkul.
     Orin: {
       name: "Orin",
       title: "The Red — Chosen of Bhaal",
-      image: "img/Orin.jfif",
       history: `
 Orin, conhecida como Orin the Red, é a Escolhida de Bhaal, deus do assassinato.
 Imprevisível, sádica e teatral, ela vê o assassinato como forma de arte.
@@ -424,7 +406,6 @@ Ela representa o caos sanguinário e a celebração da morte como espetáculo.
     Gortash: {
       name: "Gortash",
       title: "Chosen of Bane",
-      image: "img/Gortash.jfif",
       history: `
 Enver Gortash é um político brilhante e manipulador que ascende ao poder em Baldur’s Gate.
 Como Escolhido de Bane, deus da tirania, ele governa por meio de controle, vigilância e força militar.
@@ -448,7 +429,6 @@ Sua visão de futuro é construída sobre dominação estratégica.
     Raphael: {
       name: "Raphael",
       title: "Devil of the House of Hope",
-      image: "img/Raphael.jfif",
       history: `
 Raphael é um cambion poderoso e senhor da House of Hope.
 Elegante, teatral e extremamente culto, oferece contratos aparentemente vantajosos aos desesperados.
@@ -473,7 +453,6 @@ Para Raphael, todo mortal possui um preço — basta descobrir qual.
     KethericThorm: {
       name: "Ketheric Thorm",
       title: "Chosen of Myrkul",
-      image: "img/KethericThorm.jfif",
       history: `
 Ketheric Thorm foi outrora um paladino devoto de Selûne e líder respeitado.
 Após a morte de sua filha Isobel, mergulhou em desespero e voltou-se para Myrkul, deus da morte.
@@ -497,6 +476,7 @@ Seu arco representa a queda trágica de um homem que perdeu tudo e buscou poder 
   };
 
   const panel = document.getElementById("character-panel");
+  const panelContent = panel.querySelector(".panel-content");
   const panelImage = document.getElementById("panel-image");
   const panelName = document.getElementById("panel-name");
   const panelTitle = document.getElementById("panel-title");
@@ -513,7 +493,8 @@ Seu arco representa a queda trágica de um homem que perdeu tudo e buscou poder 
 
       if (!data) return;
 
-      panelImage.src = data.image;
+      const portrait = card.querySelector("img");
+      panelImage.src = portrait.currentSrc || portrait.src;
       panelImage.alt = data.name;
       panelName.textContent = data.name;
       panelTitle.textContent = data.title;
@@ -527,21 +508,8 @@ Seu arco representa a queda trágica de um homem que perdeu tudo e buscou poder 
         panelCharacteristics.appendChild(div);
       }
 
-      if (
-        name === "Laezel" ||
-        name === "Gale" ||
-        name === "Halsin" ||
-        name === "Minthara" ||
-        name === "The Dark Urge" ||
-        name === "Alfira" ||
-        name === "Orin"
-      ) {
-        panelImage.style.objectPosition = "top center";
-      } else {
-        panelImage.style.objectPosition = "center center";
-      }
-
       panel.classList.remove("hidden");
+      panelContent.scrollTop = 0;
       setTimeout(() => {
         panel.classList.add("active");
       }, 10);

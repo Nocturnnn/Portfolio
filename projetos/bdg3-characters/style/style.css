@@ -96,11 +96,10 @@ body {
    GALLERY — GRID CINEMA
 ========================= */
 .gallery {
-  padding: 64px;
+  padding: clamp(16px, 3.4vw, 64px);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  grid-auto-rows: 6px;
-  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(8.5rem, 16vw, 15rem)), 1fr));
+  gap: clamp(14px, 1.6vw, 28px);
 }
 
 /* =========================
@@ -108,6 +107,8 @@ body {
 ========================= */
 .card {
   position: relative;
+  aspect-ratio: 3 / 4;
+  min-width: 0;
   border-radius: 20px;
   overflow: hidden;
   background: var(--bg-panel);
@@ -117,21 +118,6 @@ body {
   transition:
     transform 0.6s ease,
     box-shadow 0.6s ease;
-}
-
-/* Tamanhos */
-.card {
-  grid-row: span 18;
-}
-.card.tall {
-  grid-row: span 26;
-}
-.card._tall {
-  grid-row: span 23;
-}
-.card.wide {
-  grid-column: span 2;
-  grid-row: span 16;
 }
 
 /* =========================
@@ -174,15 +160,22 @@ body {
    IMAGEM — ARTE CONCEITUAL
 ========================= */
 .card img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 32%;
 
   filter: contrast(1.15) saturate(1.25) brightness(0.92);
 
   transition:
     transform 0.9s ease,
     filter 0.8s ease;
+}
+
+.card[data-name="Shadowheart"] img {
+  object-position: center 60%;
 }
 
 .card:hover img {
@@ -195,9 +188,10 @@ body {
 ========================= */
 .card-info {
   position: absolute;
-  bottom: 0;
+  inset: auto 0 0;
   z-index: 2;
-  padding: 22px;
+  padding: clamp(10px, 1.5vw, 22px);
+  overflow-wrap: break-word;
 }
 
 .card-info h3 {
@@ -360,6 +354,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: clamp(12px, 3vw, 32px);
 
   backdrop-filter: blur(18px);
   background:
@@ -375,6 +370,7 @@ body {
 }
 
 .panel.hidden {
+  visibility: hidden;
   opacity: 0;
   pointer-events: none;
 }
@@ -399,13 +395,16 @@ body {
   position: relative;
   z-index: 2;
 
-  width: 90%;
-  max-width: 1200px;
-  height: 85vh;
+  width: min(100%, 1200px);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
 
-  display: flex;
-  gap: 60px;
-  padding: 50px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 16px clamp(20px, 4vw, 60px);
+  padding: clamp(16px, 3.5vw, 48px);
 
   background: linear-gradient(145deg, #0e0e18, #141425);
 
@@ -436,17 +435,18 @@ body {
 ========================= */
 
 .panel-left {
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .panel-left img {
-  width: 100%;
-  max-height: 100%;
-  object-fit: cover;
-  object-position: center center;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(65svh, 660px);
+  object-fit: contain;
 
   border-radius: 16px;
 
@@ -466,22 +466,16 @@ body {
 ========================= */
 
 .panel-right {
-  flex: 1;
-  overflow-y: auto;
-  padding-right: 10px;
-
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 /* Scroll personalizado */
-.panel-right::-webkit-scrollbar {
+.panel-content::-webkit-scrollbar {
   width: 6px;
 }
 
-.panel-right::-webkit-scrollbar-thumb {
+.panel-content::-webkit-scrollbar-thumb {
   background: rgba(200, 164, 93, 0.4);
   border-radius: 10px;
 }
@@ -489,7 +483,7 @@ body {
 /* Nome */
 .panel-right h2 {
   font-family: "Cinzel", serif;
-  font-size: 2rem;
+  font-size: clamp(1.35rem, 4.6vw, 2rem);
   letter-spacing: 0.15em;
   text-transform: uppercase;
 
@@ -527,7 +521,7 @@ body {
 
 #panel-characteristics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
   gap: 16px;
 }
 
@@ -560,11 +554,14 @@ body {
 ========================= */
 
 #close-panel {
-  position: absolute;
-  top: 25px;
-  right: 25px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  grid-column: 1 / -1;
+  justify-self: end;
+  align-self: start;
 
-  background: transparent;
+  background: var(--bg-panel);
   border: 1px solid rgba(200, 164, 93, 0.4);
   color: var(--gold-ancient);
 
@@ -643,16 +640,29 @@ body {
    RESPONSIVO
 ========================= */
 @media (max-width: 768px) {
-  .gallery {
-    padding: 28px;
-    gap: 20px;
-  }
-
   .top-bar {
-    padding: 18px 24px;
+    gap: 12px;
+    padding: 18px clamp(16px, 4vw, 24px);
   }
 
-  .card.wide {
-    grid-column: span 1;
+  .top-bar h1 {
+    font-size: clamp(1rem, 4.2vw, 1.35rem);
+  }
+
+  .card-info h3 {
+    font-size: clamp(0.84rem, 2.4vw, 1.1rem);
+  }
+
+  .card-info span {
+    font-size: clamp(0.67rem, 1.9vw, 0.85rem);
+    letter-spacing: 0.15em;
+  }
+
+  .panel-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel-left img {
+    max-height: min(43svh, 430px);
   }
 }
